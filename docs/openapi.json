@@ -1,0 +1,843 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Walkway Compliance API",
+    "description": "Reference service for the AAP Walkway Compliance business case: detects people whose foot point is outside the allowed walking zone. The service receives detector output (boxes and track IDs) and returns explainable decisions.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Prometheus Metrics",
+        "operationId": "prometheus_metrics_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/v1/check": {
+      "post": {
+        "tags": [
+          "inference"
+        ],
+        "summary": "Check",
+        "description": "Stateless check of a single frame with an inline configuration.",
+        "operationId": "check_v1_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cameras/{camera_id}/config": {
+      "put": {
+        "tags": [
+          "configuration"
+        ],
+        "summary": "Put Config",
+        "description": "Create or replace a camera's walkway configuration (resets its session).",
+        "operationId": "put_config_v1_cameras__camera_id__config_put",
+        "parameters": [
+          {
+            "name": "camera_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Camera Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalkwayConfig"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalkwayConfig"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "configuration"
+        ],
+        "summary": "Get Config",
+        "operationId": "get_config_v1_cameras__camera_id__config_get",
+        "parameters": [
+          {
+            "name": "camera_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Camera Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalkwayConfig"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cameras/{camera_id}": {
+      "delete": {
+        "tags": [
+          "configuration"
+        ],
+        "summary": "Delete Camera",
+        "operationId": "delete_camera_v1_cameras__camera_id__delete",
+        "parameters": [
+          {
+            "name": "camera_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Camera Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cameras/{camera_id}/frames": {
+      "post": {
+        "tags": [
+          "inference"
+        ],
+        "summary": "Post Frame",
+        "description": "Check one frame of a camera stream.\n\nViolations are confirmed over `confirm_frames` frames per track and each\ntrack is alerted once per session.",
+        "operationId": "post_frame_v1_cameras__camera_id__frames_post",
+        "parameters": [
+          {
+            "name": "camera_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Camera Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FrameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FrameResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cameras/{camera_id}/reset": {
+      "post": {
+        "tags": [
+          "configuration"
+        ],
+        "summary": "Reset Session",
+        "description": "Forget confirmation counters and sent alerts for a camera.",
+        "operationId": "reset_session_v1_cameras__camera_id__reset_post",
+        "parameters": [
+          {
+            "name": "camera_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Camera Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Alert": {
+        "properties": {
+          "camera_id": {
+            "type": "string",
+            "title": "Camera Id"
+          },
+          "track_id": {
+            "type": "integer",
+            "title": "Track Id"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "walkway_violation",
+            "title": "Event Type",
+            "default": "walkway_violation"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "frames_confirmed": {
+            "type": "integer",
+            "title": "Frames Confirmed"
+          },
+          "foot_point": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foot Point"
+          },
+          "signed_distance_px": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed Distance Px"
+          }
+        },
+        "type": "object",
+        "required": [
+          "camera_id",
+          "track_id",
+          "message",
+          "frames_confirmed",
+          "foot_point",
+          "signed_distance_px"
+        ],
+        "title": "Alert"
+      },
+      "CheckRequest": {
+        "properties": {
+          "frame_width": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Frame Width"
+          },
+          "frame_height": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Frame Height"
+          },
+          "detections": {
+            "items": {
+              "$ref": "#/components/schemas/Detection"
+            },
+            "type": "array",
+            "title": "Detections"
+          },
+          "forklifts": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Detection"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forklifts",
+            "description": "Forklift boxes from the dedicated forklift model. Only needed when there is a violation candidate; omit when the model was not run."
+          },
+          "config": {
+            "$ref": "#/components/schemas/WalkwayConfig"
+          }
+        },
+        "type": "object",
+        "required": [
+          "frame_width",
+          "frame_height",
+          "config"
+        ],
+        "title": "CheckRequest"
+      },
+      "CheckResponse": {
+        "properties": {
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/Decision"
+            },
+            "type": "array",
+            "title": "Decisions"
+          },
+          "violations": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Violations",
+            "description": "Track IDs violating in this frame."
+          },
+          "polygons_configured": {
+            "type": "boolean",
+            "title": "Polygons Configured"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decisions",
+          "violations",
+          "polygons_configured"
+        ],
+        "title": "CheckResponse"
+      },
+      "Decision": {
+        "properties": {
+          "track_id": {
+            "type": "integer",
+            "title": "Track Id"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Reason"
+          },
+          "violation": {
+            "type": "boolean",
+            "title": "Violation"
+          },
+          "foot_point": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foot Point"
+          },
+          "signed_distance_px": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed Distance Px",
+            "description": "> 0 inside the nearest allowed zone, < 0 outside."
+          },
+          "margin_px": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Margin Px"
+          },
+          "nearest_polygon": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nearest Polygon"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "track_id",
+          "reason",
+          "violation",
+          "explanation"
+        ],
+        "title": "Decision",
+        "description": "Explainable per-person decision: one point against one polygon."
+      },
+      "Detection": {
+        "properties": {
+          "track_id": {
+            "type": "integer",
+            "title": "Track Id",
+            "description": "Tracker ID, stable across frames."
+          },
+          "cls": {
+            "type": "string",
+            "title": "Cls",
+            "description": "Class name, e.g. person, truck, forklift.",
+            "default": "person"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "bbox": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Bbox",
+            "description": "x1, y1, x2, y2 in pixels."
+          }
+        },
+        "type": "object",
+        "required": [
+          "track_id",
+          "confidence",
+          "bbox"
+        ],
+        "title": "Detection",
+        "description": "One detected object in a frame (output of the detector + tracker)."
+      },
+      "FrameRequest": {
+        "properties": {
+          "frame_width": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Frame Width"
+          },
+          "frame_height": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Frame Height"
+          },
+          "detections": {
+            "items": {
+              "$ref": "#/components/schemas/Detection"
+            },
+            "type": "array",
+            "title": "Detections"
+          },
+          "forklifts": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Detection"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forklifts",
+            "description": "Forklift boxes from the dedicated forklift model. Only needed when there is a violation candidate; omit when the model was not run."
+          }
+        },
+        "type": "object",
+        "required": [
+          "frame_width",
+          "frame_height"
+        ],
+        "title": "FrameRequest"
+      },
+      "FrameResponse": {
+        "properties": {
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/Decision"
+            },
+            "type": "array",
+            "title": "Decisions"
+          },
+          "violations": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Violations",
+            "description": "Track IDs violating in this frame."
+          },
+          "polygons_configured": {
+            "type": "boolean",
+            "title": "Polygons Configured"
+          },
+          "alerts": {
+            "items": {
+              "$ref": "#/components/schemas/Alert"
+            },
+            "type": "array",
+            "title": "Alerts",
+            "description": "Newly confirmed violations (once per track)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "decisions",
+          "violations",
+          "polygons_configured",
+          "alerts"
+        ],
+        "title": "FrameResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "cameras": {
+            "type": "integer",
+            "title": "Cameras"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "cameras"
+        ],
+        "title": "HealthResponse"
+      },
+      "Reason": {
+        "type": "string",
+        "enum": [
+          "compliant",
+          "violation",
+          "low_confidence",
+          "foot_cut_off",
+          "exempt_vehicle",
+          "exempt_forklift"
+        ],
+        "title": "Reason"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WalkwayConfig": {
+        "properties": {
+          "polygons": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Polygons",
+            "description": "Allowed walking zones. Each polygon is a list of [x, y] points, normalized to 0..1 of the frame size."
+          },
+          "coord_mode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "normalized",
+              "pixel"
+            ],
+            "title": "Coord Mode",
+            "default": "normalized"
+          },
+          "target_classes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Target Classes"
+          },
+          "min_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.1,
+            "title": "Min Confidence",
+            "default": 0.35
+          },
+          "margin_ratio": {
+            "type": "number",
+            "maximum": 0.5,
+            "minimum": 0.0,
+            "title": "Margin Ratio",
+            "description": "Tolerance near the line = ratio x bbox height.",
+            "default": 0.1
+          },
+          "ignore_border_px": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Ignore Border Px",
+            "description": "Skip persons whose bbox touches the frame bottom.",
+            "default": 3
+          },
+          "exempt_classes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exempt Classes"
+          },
+          "exempt_overlap": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Exempt Overlap",
+            "default": 0.6
+          },
+          "confirm_frames": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Confirm Frames",
+            "description": "Violating frames per track before alerting.",
+            "default": 3
+          }
+        },
+        "type": "object",
+        "title": "WalkwayConfig",
+        "description": "Per-camera walkway configuration.\n\nDefaults and validation limits follow the AAP WalkwayChecker specification."
+      }
+    }
+  }
+}

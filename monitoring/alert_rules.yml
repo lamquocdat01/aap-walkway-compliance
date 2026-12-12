@@ -1,0 +1,46 @@
+groups:
+  - name: walkway
+    rules:
+      - alert: WalkwayApiDown
+        expr: up{job="walkway-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Walkway API is not reachable
+          description: Prometheus has not scraped walkway-api for 1 minute. No walkway violation can be detected.
+
+      - alert: WalkwayNoFrames
+        expr: sum(rate(walkway_frames_total{camera_id!="_stateless"}[5m])) == 0 and walkway_cameras_configured > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Configured cameras send no frames
+          description: At least one camera is configured but no frame was checked in 5 minutes (stream or detector down).
+
+      - alert: WalkwayCameraWithoutPolygons
+        expr: sum by (camera_id) (rate(walkway_frames_without_polygons_total[5m])) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Camera {{ $labels.camera_id }} has no walkway polygon"
+          description: Frames are received but no allowed zone is drawn, so no violation can be raised.
+
+      - alert: WalkwaySlowChecks
+        expr: histogram_quantile(0.95, sum by (le) (rate(walkway_check_duration_seconds_bucket[5m]))) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Walkway check p95 latency above 50 ms
+
+      - alert: WalkwayAlertBurst
+        expr: sum by (camera_id) (increase(walkway_alerts_total[10m])) > 20
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Unusual number of walkway alerts on {{ $labels.camera_id }}"
+          description: More than 20 confirmed violations in 10 minutes. Check the polygon, the camera angle or tracker ID churn.

@@ -1,0 +1,6 @@
+# Runtime dependencies of the Walkway Compliance API
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+numpy==2.5.5
+prometheus-client==0.26.0

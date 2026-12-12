@@ -1,0 +1,37 @@
+{
+  "margin_ratio": 0.02,
+  "min_confidence": 0.25,
+  "train_metrics": {
+    "overall": {
+      "precision": 0.9908,
+      "recall": 0.9931,
+      "f1": 0.9919,
+      "false_positive_rate": 0.014,
+      "support": 720
+    },
+    "by_distance": {
+      "near": {
+        "precision": 0.9859,
+        "recall": 0.9859,
+        "f1": 0.9859,
+        "false_positive_rate": 0.0131,
+        "support": 295
+      },
+      "mid": {
+        "precision": 0.9902,
+        "recall": 0.9951,
+        "f1": 0.9927,
+        "false_positive_rate": 0.0204,
+        "support": 302
+      },
+      "far": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "support": 123
+      }
+    },
+    "recall_gap": 0.0141
+  }
+}

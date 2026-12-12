@@ -1,0 +1,36 @@
+{
+  "margin_ratio": 0.02,
+  "min_confidence": 0.25,
+  "n_test": 480,
+  "overall": {
+    "precision": 0.9862,
+    "recall": 0.9896,
+    "f1": 0.9879,
+    "false_positive_rate": 0.0209,
+    "support": 480
+  },
+  "by_distance": {
+    "near": {
+      "precision": 0.9881,
+      "recall": 0.9651,
+      "f1": 0.9765,
+      "false_positive_rate": 0.0109,
+      "support": 178
+    },
+    "mid": {
+      "precision": 0.9799,
+      "recall": 1.0,
+      "f1": 0.9898,
+      "false_positive_rate": 0.0411,
+      "support": 219
+    },
+    "far": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "support": 83
+    }
+  },
+  "recall_gap": 0.0349
+}

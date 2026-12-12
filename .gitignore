@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+# MLflow local tracking store and artifacts
+mlflow.db
+mlruns/
+mlartifacts/
+# secrets and local overrides
+.env
+.env.*
+!.env.example
+# media must not be committed (factory footage is confidential)
+*.mp4
+*.avi
+*.mkv
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

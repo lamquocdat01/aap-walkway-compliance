@@ -1,0 +1,8 @@
+# Development, testing and ML pipeline dependencies
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.7
+mlflow-skinny==3.18.1
+SQLAlchemy==2.1.10
+alembic
