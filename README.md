@@ -112,6 +112,21 @@ Figures reported by the AAP project (not reproducible from this repository): for
 mAP50 0.928 and recall 0.928 on 70 validation images from one warehouse camera (0.452 when trained
 on public data only); person detector AP@50 79.96% on COCO val2017.
 
+## Second business case: PPE (helmet) detection
+
+The factory also asks for alerts when a worker does not wear a safety helmet. The data pipeline,
+the Kaggle training notebooks and the history of the PPE model (`PPE_01` to `PPE_04`) are in
+[`ppe/`](ppe/README.md). In short:
+
+- `ppe/benchmark/` is a snapshot of the research repository
+  [`ppe-unified-benchmark`](https://github.com/lamquocdat01/ppe-unified-benchmark): two-tier leakage
+  audit, the PPE-Unified dataset build, an eight-point validator and the Kaggle notebooks.
+- `PPE_04` (YOLO26s trained on PPE-Unified v1) reaches mAP@50 0.897 on the 8 classes it shares with
+  the earlier `PPE_01`, which reaches 0.796 on the same 1,795 test images. Helmet AP@50 goes from
+  0.728 to 0.950 and no_helmet from 0.742 to 0.930.
+- These figures come from the AAP project's evaluation report, copied to `ppe/results/`. They are
+  optimistic: on the stricter v1.1 split the same architecture reaches 0.580. See `ppe/README.md`.
+
 ## Repository layout
 
 ```
@@ -125,6 +140,7 @@ tests/              unit, integration, data_quality, model_validation
 monitoring/         Prometheus config + alert rules, Grafana provisioning + dashboard
 .github/workflows/  CI: lint, four test suites, OpenAPI check, Docker build + smoke test
 docs/               API reference, OpenAPI, user guide, responsible AI
+ppe/                PPE (helmet) pipeline: leakage audit, validator, Kaggle notebooks, model versions
 ```
 
 ## Rubric map (DDM501)
@@ -133,7 +149,7 @@ docs/               API reference, OpenAPI, user guide, responsible AI
 |---|---|
 | A. Problem & requirements | This README, [ARCHITECTURE.md](ARCHITECTURE.md) §1 |
 | B. Design & architecture | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| C. ML pipeline | `scripts/make_scenarios.py`, `pipeline/`, MLflow |
+| C. ML pipeline | `scripts/make_scenarios.py`, `pipeline/`, MLflow; PPE pipeline and Kaggle notebooks in [`ppe/`](ppe/README.md) |
 | C. Deployment | `src/walkway/api.py`, `Dockerfile`, `docker-compose.yml` |
 | C. Monitoring | `src/walkway/metrics.py`, `monitoring/` |
 | D. Testing & CI/CD | `tests/`, `.github/workflows/ci.yml` |
@@ -158,3 +174,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The AAP forklift detector was trained with the public `keremberke/forklift-object-detection`
 dataset (CC BY 4.0) in addition to self-labelled images. No dataset files are redistributed here.
+The PPE work builds on three public Roboflow Universe datasets (CC BY 4.0) and SH17; see
+`ppe/benchmark/README.md` for attribution. `ppe/benchmark/` is MIT-licensed code by Lam Quoc Dat.

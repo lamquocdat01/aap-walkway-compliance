@@ -25,6 +25,8 @@ pythonpath = ["src", "."]
 [tool.ruff]
 line-length = 120
 target-version = "py311"
+# vendored research code and platform scripts keep their original style
+extend-exclude = ["ppe/benchmark", "ppe/aap_finetune", "ppe/integration"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
