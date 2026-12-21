@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faster R-CNN, YOLO và DETR: ba cách tìm vật</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Geist',system-ui,sans-serif;background:#f5f5f5;color:#2d3142;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem 2rem}
+.frame{max-width:1320px;width:100%}
+.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:'Geist Mono',ui-monospace,monospace;font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#4f5d75;margin-bottom:.5rem}
+h1{font-family:'Instrument Serif','Noto Serif',serif;font-size:clamp(1.5rem,2.4vw + .75rem,2rem);font-weight:400;letter-spacing:-.02em;line-height:1.15;margin-bottom:1.5rem}
+svg{width:100%;min-width:1280px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+</style>
+</head>
+<body><div class="frame">
+<p class="eyebrow">Object detection · so sánh kiến trúc</p>
+<h1>Faster R-CNN, YOLO và DETR: ba cách tìm vật</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="detector-compare-title detector-compare-desc">
+<title id="detector-compare-title">Faster R-CNN, YOLO và DETR: ba cách tìm vật</title>
+<desc id="detector-compare-desc">So sánh luồng xử lý của Faster R-CNN (đề xuất vùng bằng RPN rồi phân loại), YOLO26 (dự đoán thẳng trên lưới, không NMS) và DETR/RF-DETR (300 object query qua transformer decoder, không NMS).</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="40" y1="232" x2="1240" y2="232" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/><line x1="40" y1="432" x2="1240" y2="432" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<line x1="352" y1="112" x2="440" y2="112" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="574" y1="112" x2="662" y2="112" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<line x1="796" y1="112" x2="884" y2="112" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="1018" y1="112" x2="1106" y2="112" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M286.0,144 L286.0,164 Q286.0,172 294.0,172 L722.0,172 Q730.0,172 730.0,164 L730.0,146" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<line x1="352" y1="312" x2="440" y2="312" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="574" y1="312" x2="662" y2="312" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="796" y1="312" x2="1106" y2="312" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="352" y1="512" x2="440" y2="512" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="574" y1="512" x2="662" y2="512" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="796" y1="512" x2="1106" y2="512" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="730.0" y1="572" x2="730.0" y2="546" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="363.4" y="86" width="67.2" height="16" rx="2" fill="#f5f5f5"/><text x="397.0" y="98" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">FEATURES</text>
+<rect x="581.7" y="86" width="74.6" height="16" rx="2" fill="#f5f5f5"/><text x="619.0" y="98" fill="#bf4520" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">~300 VÙNG</text>
+<rect x="426.3" y="180" width="163.4" height="16" rx="2" fill="#f5f5f5"/><text x="508.0" y="192" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">feature map dùng chung</text>
+<rect x="370.8" y="286" width="52.4" height="16" rx="2" fill="#f5f5f5"/><text x="397.0" y="298" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">3 TẦNG</text>
+<rect x="899.9" y="286" width="104.2" height="16" rx="2" fill="#f5f5f5"/><text x="952.0" y="298" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">8.400 DỰ ĐOÁN</text>
+<rect x="903.6" y="486" width="96.8" height="16" rx="2" fill="#f5f5f5"/><text x="952.0" y="498" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">≤300 DỰ ĐOÁN</text>
+<rect x="740.0" y="550" width="119.0" height="16" rx="2" fill="#f5f5f5"/><text x="744.0" y="562" fill="#4f5d75" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">vector học được</text>
+<text x="40" y="98" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">HAI BƯỚC · 2015</text><text x="40" y="120" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">Faster R-CNN</text><text x="40" y="138" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">đề xuất → phân loại</text>
+<rect x="220" y="80" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="220" y="80" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="228" y="86" width="26" height="12" rx="2" fill="transparent" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="241.0" y="95" fill="#2d3142" fill-opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CNN</text>
+<text x="286.0" y="118.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Backbone</text>
+<text x="286.0" y="134.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">CNN (ResNet)</text>
+<rect x="442" y="80" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="442" y="80" width="132" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<rect x="450" y="86" width="26" height="12" rx="2" fill="transparent" stroke="#bf4520" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="463.0" y="95" fill="#bf4520" fill-opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RPN</text>
+<text x="508.0" y="118.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RPN</text>
+<text x="508.0" y="134.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">đề xuất vùng</text>
+<rect x="664" y="80" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="664" y="80" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="730.0" y="118.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RoI Pooling</text>
+<text x="730.0" y="134.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">cắt từng vùng</text>
+<rect x="886" y="80" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="886" y="80" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="952.0" y="118.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Head</text>
+<text x="952.0" y="134.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">lớp + chỉnh box</text>
+<rect x="1108" y="80" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="1108" y="80" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1174.0" y="118.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">NMS</text>
+<text x="1174.0" y="134.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">lọc box trùng</text>
+<text x="40" y="298" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">MỘT BƯỚC · YOLO26</text><text x="40" y="320" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">YOLO</text><text x="40" y="338" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">đoán thẳng trên lưới</text>
+<rect x="220" y="280" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="220" y="280" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="228" y="286" width="26" height="12" rx="2" fill="transparent" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="241.0" y="295" fill="#2d3142" fill-opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CNN</text>
+<text x="286.0" y="318.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Backbone</text>
+<text x="286.0" y="334.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">P3 · P4 · P5</text>
+<rect x="442" y="280" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="442" y="280" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="508.0" y="318.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Neck</text>
+<text x="508.0" y="334.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FPN / PAN</text>
+<rect x="664" y="280" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="664" y="280" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="730.0" y="318.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Detect head</text>
+<text x="730.0" y="334.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">mọi ô lưới</text>
+<rect x="1108" y="280" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="1108" y="280" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1174.0" y="318.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Kết quả</text>
+<text x="1174.0" y="334.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">box + lớp</text>
+<text x="952.0" y="334" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">không cần NMS</text>
+<text x="40" y="498" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">TRANSFORMER · 2020+</text><text x="40" y="520" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif">DETR / RF-DETR</text><text x="40" y="538" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">query + attention</text>
+<rect x="220" y="480" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="220" y="480" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="228" y="486" width="26" height="12" rx="2" fill="transparent" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="241.0" y="495" fill="#2d3142" fill-opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ViT</text>
+<text x="286.0" y="518.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Backbone</text>
+<text x="286.0" y="534.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">CNN / DINOv2</text>
+<rect x="442" y="480" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="442" y="480" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="450" y="486" width="32" height="12" rx="2" fill="transparent" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="466.0" y="495" fill="#2d3142" fill-opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ATTN</text>
+<text x="508.0" y="518.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Encoder</text>
+<text x="508.0" y="534.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">self-attention</text>
+<rect x="664" y="480" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="664" y="480" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="672" y="486" width="32" height="12" rx="2" fill="transparent" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="688.0" y="495" fill="#2d3142" fill-opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ATTN</text>
+<text x="730.0" y="518.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Decoder</text>
+<text x="730.0" y="534.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1 query → 1 vật</text>
+<rect x="1108" y="480" width="132" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="1108" y="480" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1174.0" y="518.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Kết quả</text>
+<text x="1174.0" y="534.0" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">box + lớp</text>
+<rect x="650" y="572" width="160" height="36" rx="6" fill="#f5f5f5"/>
+<rect x="650" y="572" width="160" height="36" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="730.0" y="596.0" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">300 object query</text>
+<text x="952.0" y="534" fill="#5a6580" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">không cần NMS</text>
+<line x1="40" y1="652" x2="1240" y2="652" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><text x="40" y="672" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">CHÚ THÍCH</text><rect x="140" y="662" width="22" height="14" rx="3" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/><text x="170" y="674" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">bước đề xuất vùng riêng: chỉ hai bước có (YOLO, DETR không có)</text><rect x="700" y="662" width="22" height="14" rx="3" fill="rgba(79,93,117,0.10)" stroke="#5a6580"/><text x="730" y="674" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">tham số học được, không phải ảnh</text><line x1="1000" y1="669" x2="1036" y2="669" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4"/><text x="1044" y="674" fill="#2d3142" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">dùng lại đặc trưng</text>
+</svg>
+</div></div></body></html>
