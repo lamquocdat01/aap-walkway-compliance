@@ -6,6 +6,8 @@ Thư mục này chứa thí nghiệm riêng của Hải, chạy trên Kaggle (Te
 Lý do: nhà máy chỉ cần phát hiện nón bảo hộ (hành vi #1 và #5 trong slide 4), nên các thí nghiệm tập trung vào
 2 lớp `helmet` / `no_helmet`.
 
+**Báo cáo so sánh chi tiết: [`experiments/results/BAO_CAO_SO_SANH.md`](experiments/results/BAO_CAO_SO_SANH.md)**, bằng chứng (notebook có output): [`experiments/results/evidence/`](experiments/results/evidence/).
+
 **Trạng thái mới nhất, kết quả và việc còn lại: xem [`STATUS.md`](STATUS.md).** RF-DETR-S (B) và `verify_dat`
 chưa có kết quả, sẽ được bổ sung sau.
 
