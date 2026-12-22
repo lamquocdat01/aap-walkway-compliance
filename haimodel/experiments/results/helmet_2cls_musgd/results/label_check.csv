@@ -1,0 +1,10 @@
+split,source,images,có helmet/no_helmet,nghi thiếu nhãn nón,box helmet,box no_helmet
+train,a,2708,2708,0,7734,4600
+train,b,1660,1506,9,2514,206
+train,c,8198,1608,4139,810,969
+val,a,1121,1121,0,2613,1485
+val,b,671,576,9,741,71
+val,c,1798,158,889,95,119
+test,a,342,342,0,797,591
+test,b,339,310,0,561,31
+test,c,1114,249,520,616,206
