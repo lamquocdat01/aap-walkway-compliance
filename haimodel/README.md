@@ -8,7 +8,7 @@ Lý do: nhà máy chỉ cần phát hiện nón bảo hộ (hành vi #1 và #5 t
 
 **Báo cáo so sánh chi tiết: [`experiments/results/BAO_CAO_SO_SANH.md`](experiments/results/BAO_CAO_SO_SANH.md)**, bằng chứng (notebook có output): [`experiments/results/evidence/`](experiments/results/evidence/).
 
-**Trạng thái mới nhất, kết quả và việc còn lại: xem [`STATUS.md`](STATUS.md).** RF-DETR-S (B) và `verify_dat`
+**Trạng thái mới nhất, kết quả và việc còn lại: xem [`STATUS.md`](STATUS.md).** `verify_dat`
 chưa có kết quả, sẽ được bổ sung sau.
 
 ## Các thí nghiệm
@@ -16,7 +16,7 @@ chưa có kết quả, sẽ được bổ sung sau.
 | Thư mục | Câu hỏi | Trạng thái |
 |---|---|---|
 | `experiments/helmet_2cls/` | YOLO26s train 2 lớp có bắt nón tốt hơn 12 lớp không? Train bằng MuSGD có hơn AdamW không? | 2 vs 12 lớp: xong. MuSGD: xong |
-| `experiments/transformer_vs_yolo/` | A: YOLO26 freeze / RT-DETR-L ở 2.000 và 5.822 ảnh; B: RF-DETR-S ở 2.000 và 5.822 ảnh; C: YOLO26l train trên toàn bộ dữ liệu | A, C: xong. B: chưa có kết quả |
+| `experiments/transformer_vs_yolo/` | A: YOLO26 freeze / RT-DETR-L ở 2.000 và 5.822 ảnh; B: RF-DETR-S ở 2.000 và 5.822 ảnh; C: YOLO26l train trên toàn bộ dữ liệu | A, B, C: xong |
 | `experiments/verify_dat/` | Bảng T4 YOLO26s (v1fix vs v1.1) có tái lập được bằng code gốc không? (Colab) | Đang chạy |
 | `experiments/results/` | Kết quả tải từ Kaggle (csv/json/log, **không** gồm trọng số `.pt`) | |
 | `diagrams/` | Sơ đồ so sánh Faster R-CNN / YOLO / DETR | |

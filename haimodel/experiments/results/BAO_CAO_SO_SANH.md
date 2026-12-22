@@ -11,12 +11,13 @@ Cập nhật 22/12/2026. Dataset PPE-Unified v1.1, test 1.795 ảnh, GPU Tesla T
 | MuSGD có hơn AdamW không? | 0,9017 so với 0,9058 (−0,0041) | Ngang nhau |
 | A: ít dữ liệu, YOLO hay RT-DETR-L? | 2.000 ảnh: YOLO26s 0,7978, RT-DETR-L 0,7029. 5.822 ảnh: 0,8332 và 0,7924 | YOLO hơn ở cả hai mốc |
 | A: freeze có giúp khi ít dữ liệu không? | Freeze 5 và 11 đều không cao hơn bản không freeze | Không |
-| B: RF-DETR-S khi ít dữ liệu? | Chưa có | **Đang chạy** |
+| B: RF-DETR-S khi ít dữ liệu? | 2.000 ảnh: 0,8004 (YOLO26s 0,7978). 5.822 ảnh: 0,8119 (YOLO26s 0,8332) | Ngang ở 2.000 ảnh, kém YOLO26s ở 5.822 ảnh; yếu ở `no_helmet` |
 | C: YOLO to hơn có đuổi kịp RF-DETR-S không? | mAP50 12 lớp: YOLO26l 0,5764, RF-DETR-S 0,6315 | Không |
 | Số của anh Đạt có tái lập được không? | Chưa có | **Đang chạy** |
 
 **Khuyến nghị tạm thời cho nhà máy:** dùng YOLO26s **2 lớp** (helmet, no_helmet), train trên toàn bộ dữ liệu. Bản này bắt nón
-ngang bản 12 lớp mà bài toán gọn hơn và đúng nhu cầu. Chưa chốt cho tới khi có kết quả B và thử trên ảnh camera nhà máy.
+ngang bản 12 lớp mà bài toán gọn hơn và đúng nhu cầu. Kết quả B không cho lý do đổi sang RF-DETR-S. Chưa chốt cho tới khi thử trên
+ảnh camera nhà máy.
 
 ## 2. Phân tích dữ liệu: vì sao chỉ giữ 2 lớp nón
 
@@ -76,7 +77,7 @@ Không hành vi nào cần áo phản quang, găng tay, kính, giày hay khẩu 
 
 ## 3. Cách đọc số
 
-- **Hai bộ chấm khác nhau, không trộn số giữa hai nhóm.** Mục 4 và 5 chấm bằng Ultralytics; mục 6 và 7 chấm bằng pycocotools.
+- **Hai bộ chấm khác nhau, không trộn số giữa hai nhóm.** Mục 4 và 5 chấm bằng Ultralytics; mục 6, 7 và 8.1 chấm bằng pycocotools.
   Cùng một file trọng số vẫn ra số hơi khác:
 
 | Trọng số | Ultralytics: helmet / no_helmet / mAP50 | pycocotools: helmet / no_helmet / mAP50 |
@@ -86,7 +87,7 @@ Không hành vi nào cần áo phản quang, găng tay, kính, giày hay khẩu 
 
 - **Chênh dưới khoảng 0,01 mAP50 coi như ngang nhau**, vì mới có 1 seed.
 - mAP50 của bài 2 lớp (khoảng 0,9) và 12 lớp (khoảng 0,58) là hai thước đo khác nhau, không so trực tiếp.
-- Latency ở mục 6 và 7 gồm cả tiền và hậu xử lý; "suy luận" ở mục 4 và 5 chỉ tính phần model.
+- Latency ở mục 6, 7 và 8.1 gồm cả tiền và hậu xử lý; "suy luận" ở mục 4 và 5 chỉ tính phần model.
 
 ## 4. YOLO26s: 2 lớp so với 12 lớp
 
@@ -170,7 +171,7 @@ Mốc này trong code và `runs.csv` ghi là "6000", nhưng thực tế là **5.
 - **RT-DETR-L kém YOLO26s** 0,095 ở 2.000 ảnh và 0,041 ở 5.822 ảnh. Nó hưởng lợi nhiều nhất khi thêm dữ liệu.
 - **YOLO26l** hơn YOLO26s 0,026 ở 2.000 ảnh, nhưng gần như ngang ở 5.822 ảnh, trong khi chậm hơn gần 3 lần.
 - **Freeze** không tăng mAP50. Ở 5.822 ảnh còn giảm khoảng 0,02. Lợi ích duy nhất là train nhanh hơn 16–27%.
-- Chưa kết luận được "Transformer kém YOLO" nói chung, vì RF-DETR-S (B) chưa có số.
+- Đây là kết quả của RT-DETR-L, không phải của Transformer nói chung: RF-DETR-S cho kết quả khác (mục 8.1).
 
 ### 6.4 So với bản train đầy đủ
 
@@ -215,16 +216,36 @@ Cùng tập test và pycocotools, nhưng khác môi trường (Kaggle torch 2.11
 - Lợi thế của RF-DETR-S nằm chủ yếu ở lớp khó như goggles, no_vest, no_gloves. **Riêng nón thì chênh chỉ khoảng 0,01.**
 - `no_boots` gần 0 ở mọi model: do quá ít mẫu, không phải lỗi model.
 
-## 8. Phần chưa có kết quả
+## 8. Thí nghiệm B và phần kiểm số anh Đạt
 
-### B: RF-DETR-S khi ít dữ liệu
+### 8.1 B: RF-DETR-S khi ít dữ liệu
 
-| Train | helmet AP50 | no_helmet AP50 | mAP50 | Mốc so sánh: YOLO26s / YOLO26l |
+Cùng ảnh train, cùng 1.795 ảnh test và cùng bộ chấm pycocotools với mục 6, nên so trực tiếp được. Batch 8 × tích luỹ 2, lr 1e-4, ảnh 640,
+tối đa 30 epoch, dừng sớm khi 10 epoch liền không cải thiện.
+
+| Train | Tham số (triệu) | helmet AP50 | no_helmet AP50 | **mAP50** | mAP50-95 | Train (phút) | Latency (ms) | Epoch tốt nhất |
+|---|---|---|---|---|---|---|---|---|
+| 2.000 ảnh | 32,0 | 0,8739 | 0,7269 | **0,8004** | 0,3925 | 53,7 | 49,6 | 14 (dừng ở 19) |
+| 5.822 ảnh | 32,0 | 0,8972 | 0,7266 | **0,8119** | 0,4084 | 120,3 | 50,1 | 6 (dừng ở 16) |
+
+**Chênh lệch: RF-DETR-S trừ model kia**
+
+| So với | mAP50, 2.000 ảnh | mAP50, 5.822 ảnh | helmet AP50 (2.000 / 5.822) | no_helmet AP50 (2.000 / 5.822) |
 |---|---|---|---|---|
-| 2.000 ảnh | đang chạy | đang chạy | đang chạy | 0,7978 / 0,8233 |
-| 5.822 ảnh | đang chạy | đang chạy | đang chạy | 0,8332 / 0,8355 |
+| YOLO26s | +0,0026 | −0,0213 | +0,0375 / +0,0205 | −0,0323 / −0,0631 |
+| YOLO26l | −0,0229 | −0,0236 | +0,0237 / +0,0265 | −0,0695 / −0,0737 |
+| RT-DETR-L | +0,0975 | +0,0195 | +0,0792 / +0,0442 | +0,1158 / −0,0053 |
 
-### Kiểm lại bảng T4 của anh Đạt (YOLO26s, 12 lớp, Ultralytics)
+- **Ở 2.000 ảnh, RF-DETR-S ngang YOLO26s. Ở 5.822 ảnh, nó kém 0,021** và chậm hơn khoảng 3 lần.
+- **RF-DETR-S bắt `helmet` tốt nhất nhưng bắt `no_helmet` kém YOLO26s và YOLO26l.** `no_helmet` chính là hành vi vi phạm nhà máy cần bắt,
+  nên điểm yếu này quan trọng hơn con số mAP50 trung bình.
+- Thêm dữ liệu từ 2.000 lên 5.822 ảnh chỉ tăng 0,0115 mAP50, và `no_helmet` không tăng (0,7269 và 0,7266). Chưa rõ nguyên nhân.
+- **Hai model Transformer cho kết quả rất khác nhau** (RF-DETR-S hơn RT-DETR-L ở cả hai mốc), nên không thể nói chung "Transformer kém khi ít dữ liệu".
+- Kết quả này **không nói lên RF-DETR-S 2 lớp trên toàn bộ dữ liệu**: cấu hình đó chưa chạy. Ở bản 12 lớp đầy đủ (mục 7), RF-DETR-S
+  hơn YOLO26s khoảng 0,01–0,02 ở hai lớp nón.
+- Khi chấm có bỏ 14.734 và 16.576 box mang `class_id` = 2, nằm ngoài hai lớp nón (id 0 và 1). Đây là ô thừa của đầu ra RF-DETR ở ngưỡng 0,001.
+
+### 8.2 Kiểm lại bảng T4 của anh Đạt (YOLO26s, 12 lớp, Ultralytics)
 
 | Run của anh Đạt | mAP50 test | mAP50-95 test | helmet AP50 | no_helmet AP50 | Bản chạy lại |
 |---|---|---|---|---|---|
@@ -254,15 +275,17 @@ Tham khảo: bản 12 lớp ở mục 4 (v1.1, seed 0) đạt mAP50 12 lớp 0,5
 
 ## 10. Việc tiếp theo
 
-1. Điền kết quả B và phần kiểm số anh Đạt khi chạy xong.
+1. Điền phần kiểm số anh Đạt khi chạy xong.
 2. Seed 1 cho 2 lớp và 12 lớp (khoảng 4 giờ GPU).
 3. YOLO26s với 5.822 ảnh nhưng số bước train bằng bản đầy đủ (khoảng 2 giờ GPU), để tách nguyên nhân ở mục 6.4.
 4. Kiểm bằng mắt một mẫu ảnh test nghi thiếu nhãn nón.
+5. (Tuỳ chọn) RF-DETR-S 2 lớp trên toàn bộ dữ liệu, để so với 0,9080 của YOLO26s.
 
 ## 11. Bằng chứng
 
 Notebook đã chạy, **có đầy đủ output của Kaggle**, nằm trong `evidence/` (hướng dẫn: `evidence/README.md`).
-Cả 16 dòng kết quả đều khớp giữa output trong notebook, `state.json` và `runs.csv`.
+16 dòng kết quả của mục 4–7 đều khớp giữa output trong notebook, `state.json` và `runs.csv`. Hai dòng của B hiện chỉ có output trong notebook,
+chưa có `state.json` và `runs.csv` để đối chiếu.
 
 | Run | Notebook (`evidence/`) | Output trong notebook | Khớp runs.csv | Đường cong từng epoch | args.yaml |
 |---|---|---|---|---|---|
@@ -282,6 +305,8 @@ Cả 16 dòng kết quả đều khớp giữa output trong notebook, `state.jso
 | `A_full_yolo26s_f0_2cls` | `tvy-a-ultra-lowdata_output.ipynb` | khớp | có | chỉ chấm lại, không train | — |
 | `A_full_yolo26s_f0_12cls` | `tvy-a-ultra-lowdata_output.ipynb` | khớp | có | chỉ chấm lại, không train | — |
 | `C_full_yolo26l_f0_12cls` | `tvy-c-yolo26l-full_output.ipynb` | khớp | có | 30 epoch | có |
+| `B_2000_rfdetr-s_f0` | `tvy-b-rfdetr-lowdata_v4_output.ipynb` | có | chưa có file | chỉ trong log notebook | tham số trong code |
+| `B_6000_rfdetr-s_f0` | `tvy-b-rfdetr-lowdata_v4_output.ipynb` | có | chưa có file | chỉ trong log notebook | tham số trong code |
 
 File `.log` của `helmet-2cls-vs-12cls` và `tvy-a-ultra-lowdata` bị Kaggle cắt mất phần đầu; với hai kernel này, dùng output trong notebook làm bằng chứng.
 
@@ -294,7 +319,8 @@ File `.log` của `helmet-2cls-vs-12cls` và `tvy-a-ultra-lowdata` bị Kaggle c
 | Mục 5 | `helmet_2cls_musgd/state.json` |
 | Mục 6 | `tvy_a_ultra_lowdata/state.json`, `results/repro.json`, `runs/*/results.csv` |
 | Mục 7 | `tvy_c_yolo26l_full/state.json`; số của anh Dũng: `PROGRESS.md` |
-| Mục 8 | `ppe/benchmark/results/t4/yolo26s/state.json` trong repo anh Đạt |
+| Mục 8.1 | `evidence/tvy-b-rfdetr-lowdata_v4_output.ipynb`; số epoch suy ra từ log dừng sớm |
+| Mục 8.2 | `ppe/benchmark/results/t4/yolo26s/state.json` trong repo anh Đạt |
 | Mục 9 | `helmet_2cls/results/label_check.csv` |
 
-Thư viện: ultralytics 8.4.249, torch 2.11.0+cu130 (Kaggle).
+Thư viện: ultralytics 8.4.249, rfdetr 1.13.2, torch 2.11.0+cu130 (Kaggle).
