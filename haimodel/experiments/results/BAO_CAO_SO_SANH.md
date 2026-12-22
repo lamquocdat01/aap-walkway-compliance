@@ -6,6 +6,7 @@ Cập nhật 22/12/2026. Dataset PPE-Unified v1.1, test 1.795 ảnh, GPU Tesla T
 
 | Câu hỏi | Kết quả chính | Kết luận |
 |---|---|---|
+| Vì sao chỉ giữ 2 lớp nón? | Nhà máy chỉ yêu cầu nón (hành vi #1, #5); 12 lớp lệch tới 425 lần | Cắt 10 lớp còn lại (mục 2) |
 | Train 2 lớp có hơn 12 lớp không? | mAP50 nón 0,9058 so với 0,8999 (+0,0059) | Ngang nhau |
 | MuSGD có hơn AdamW không? | 0,9017 so với 0,9058 (−0,0041) | Ngang nhau |
 | A: ít dữ liệu, YOLO hay RT-DETR-L? | 2.000 ảnh: YOLO26s 0,7978, RT-DETR-L 0,7029. 5.822 ảnh: 0,8332 và 0,7924 | YOLO hơn ở cả hai mốc |
@@ -14,12 +15,68 @@ Cập nhật 22/12/2026. Dataset PPE-Unified v1.1, test 1.795 ảnh, GPU Tesla T
 | C: YOLO to hơn có đuổi kịp RF-DETR-S không? | mAP50 12 lớp: YOLO26l 0,5764, RF-DETR-S 0,6315 | Không |
 | Số của anh Đạt có tái lập được không? | Chưa có | **Đang chạy** |
 
-**Khuyến nghị tạm thời cho nhà máy:** dùng YOLO26s train trên toàn bộ dữ liệu. Bản 2 lớp và 12 lớp bắt nón ngang nhau, nên
-chọn theo nhu cầu có cần các lớp PPE khác không. Chưa chốt cho tới khi có kết quả B và thử trên ảnh camera nhà máy.
+**Khuyến nghị tạm thời cho nhà máy:** dùng YOLO26s **2 lớp** (helmet, no_helmet), train trên toàn bộ dữ liệu. Bản này bắt nón
+ngang bản 12 lớp mà bài toán gọn hơn và đúng nhu cầu. Chưa chốt cho tới khi có kết quả B và thử trên ảnh camera nhà máy.
 
-## 2. Cách đọc số
+## 2. Phân tích dữ liệu: vì sao chỉ giữ 2 lớp nón
 
-- **Hai bộ chấm khác nhau, không trộn số giữa hai nhóm.** Mục 3 và 4 chấm bằng Ultralytics; mục 5 và 6 chấm bằng pycocotools.
+Dataset PPE-Unified v1.1 có 12 lớp, gồm 6 cặp "có đeo / không đeo". Train 12.566 ảnh, val 3.590, test 1.795.
+
+### 2.1 Số box của từng lớp
+
+| Lớp | Box train | Tỉ lệ | Box train sau RFS | Box test | AP50 test (YOLO26l) | Nhà máy cần? |
+|---|---|---|---|---|---|---|
+| **`helmet`** | 11.058 | 30,9% | 12.268 | 1.974 | 0,902 | **Có** |
+| **`no_helmet`** | 5.775 | 16,2% | 5.926 | 828 | 0,903 | **Có** |
+| `no_gloves` | 4.547 | 12,7% | 4.842 | 407 | 0,318 | Không |
+| `gloves` | 3.681 | 10,3% | 3.895 | 412 | 0,663 | Không |
+| `no_goggles` | 2.867 | 8,0% | 3.403 | 267 | 0,289 | Không |
+| `goggles` | 2.515 | 7,0% | 2.969 | 455 | 0,108 | Không |
+| `vest` | 1.964 | 5,5% | 2.542 | 360 | 0,864 | Không |
+| `no_mask` | 927 | 2,6% | 1.854 | 132 | 0,781 | Không |
+| `mask` | 828 | 2,3% | 1.656 | 119 | 0,902 | Không |
+| `boots` | 779 | 2,2% | 1.558 | 107 | 0,791 | Không |
+| `no_vest` | 768 | 2,1% | 1.538 | 151 | 0,396 | Không |
+| `no_boots` | 26 | 0,1% | 104 | 4 | 0,000 | Không |
+| **Tổng** | **35.735** | 100% | **42.555** | **5.216** | | |
+
+### 2.2 Dữ liệu lệch nặng giữa các lớp
+
+- Lớp nhiều nhất (`helmet`, 11.058 box) gấp **425 lần** lớp ít nhất (`no_boots`, 26 box).
+- Chỉ riêng 2 lớp nón đã chiếm **47,1%** số box train; 10 lớp còn lại chia nhau 52,9%.
+- Nhân bản ảnh chứa lớp hiếm (RFS) chỉ giảm độ lệch xuống 118 lần, vẫn rất lệch.
+- Lớp quá hiếm thì điểm đo không đáng tin: test chỉ có **4 box** `no_boots`, và AP50 của lớp này bằng 0.
+- Ít dữ liệu **không phải nguyên nhân duy nhất** của điểm thấp: `goggles` có 2.515 box nhưng AP50 chỉ 0,108, còn `boots` có 779 box
+  mà đạt 0,791. Độ khó của lớp hoặc chất lượng nhãn có thể cũng ảnh hưởng.
+
+### 2.3 Nhà máy chỉ cần lớp nón
+
+Trong 6 hành vi nhà máy yêu cầu (slide 4), chỉ có 2 hành vi liên quan đến PPE, và cả hai đều là **không đội nón bảo hộ**:
+
+| Hành vi | Camera |
+|---|---|
+| #1 Nhân viên không đội nón bảo hộ | Outbound |
+| #5 Nhân viên không đội nón bảo hộ | Dock nhập NVL |
+
+Không hành vi nào cần áo phản quang, găng tay, kính, giày hay khẩu trang.
+
+### 2.4 Quyết định: cắt 10 lớp, giữ `helmet` và `no_helmet`
+
+| | 12 lớp | 2 lớp |
+|---|---|---|
+| Box train (trước RFS) | 35.735 | 16.833 |
+| Lệch giữa lớp nhiều nhất và ít nhất | 425 lần | **1,9 lần** |
+| Box test của lớp ít nhất | 4 | 828 |
+
+- **Lý do chính là nhu cầu:** 10 lớp kia không phục vụ hành vi nào nhà máy yêu cầu. Dữ liệu lệch là lý do bổ sung.
+- **Chỉ cắt nhãn, không bỏ ảnh.** Ở thí nghiệm 2 lớp so với 12 lớp (mục 4), hai bên train trên cùng một bộ ảnh.
+- **Cắt lớp không làm model bắt nón tốt hơn rõ rệt:** 0,9058 so với 0,8999 mAP50, coi như ngang nhau. Lợi ích là bài toán gọn hơn,
+  điểm mAP phản ánh đúng thứ nhà máy cần, và không mất độ chính xác ở lớp nón.
+- Nếu sau này nhà máy cần thêm loại PPE khác, model 12 lớp vẫn dùng được, nhưng phải bổ sung dữ liệu cho các lớp hiếm.
+
+## 3. Cách đọc số
+
+- **Hai bộ chấm khác nhau, không trộn số giữa hai nhóm.** Mục 4 và 5 chấm bằng Ultralytics; mục 6 và 7 chấm bằng pycocotools.
   Cùng một file trọng số vẫn ra số hơi khác:
 
 | Trọng số | Ultralytics: helmet / no_helmet / mAP50 | pycocotools: helmet / no_helmet / mAP50 |
@@ -29,9 +86,9 @@ chọn theo nhu cầu có cần các lớp PPE khác không. Chưa chốt cho t�
 
 - **Chênh dưới khoảng 0,01 mAP50 coi như ngang nhau**, vì mới có 1 seed.
 - mAP50 của bài 2 lớp (khoảng 0,9) và 12 lớp (khoảng 0,58) là hai thước đo khác nhau, không so trực tiếp.
-- Latency ở mục 5 và 6 gồm cả tiền và hậu xử lý; "suy luận" ở mục 3 và 4 chỉ tính phần model.
+- Latency ở mục 6 và 7 gồm cả tiền và hậu xử lý; "suy luận" ở mục 4 và 5 chỉ tính phần model.
 
-## 3. YOLO26s: 2 lớp so với 12 lớp
+## 4. YOLO26s: 2 lớp so với 12 lớp
 
 Cùng ảnh train (12.566 ảnh + 1.923 bản sao RFS), cùng siêu tham số, chỉ khác tập nhãn. Δ = 2 lớp − 12 lớp.
 
@@ -54,7 +111,7 @@ Cùng ảnh train (12.566 ảnh + 1.923 bản sao RFS), cùng siêu tham số, c
   đang ở hai ngưỡng khác nhau.
 - Chấm bằng pycocotools thì chênh là +0,0108, sát ngưỡng 0,01. Nên chạy thêm seed 1.
 
-## 4. Optimizer: MuSGD so với AdamW (YOLO26s, 2 lớp)
+## 5. Optimizer: MuSGD so với AdamW (YOLO26s, 2 lớp)
 
 `optimizer=auto` với 30 epoch thực tế chọn AdamW, nên thử ép MuSGD (lr0 0,01). Δ = MuSGD − AdamW.
 
@@ -73,11 +130,11 @@ Cùng ảnh train (12.566 ảnh + 1.923 bản sao RFS), cùng siêu tham số, c
 
 - **Ngang nhau.** Không có lý do đổi khỏi mặc định.
 
-## 5. Thí nghiệm A: ít dữ liệu, 2 lớp
+## 6. Thí nghiệm A: ít dữ liệu, 2 lớp
 
 30 epoch, ảnh 640, chấm trên toàn bộ 1.795 ảnh test bằng pycocotools.
 
-### 5.1 Train 2.000 ảnh
+### 6.1 Train 2.000 ảnh
 
 | Model | Tham số (triệu) | helmet AP50 | no_helmet AP50 | **mAP50** | Δ so với YOLO26s | mAP50-95 | Train (phút) | Latency (ms) | Epoch tốt nhất |
 |---|---|---|---|---|---|---|---|---|---|
@@ -87,7 +144,7 @@ Cùng ảnh train (12.566 ảnh + 1.923 bản sao RFS), cùng siêu tham số, c
 | YOLO26l | 26,2 | 0,8502 | 0,7964 | **0,8233** | +0,0255 | 0,4098 | 49,5 | 48,2 | 29/30 |
 | RT-DETR-L | 32,8 | 0,7947 | 0,6111 | 0,7029 | −0,0949 | 0,3399 | 70,5 | 67,2 | 29/30 |
 
-### 5.2 Train 5.822 ảnh
+### 6.2 Train 5.822 ảnh
 
 | Model | Tham số (triệu) | helmet AP50 | no_helmet AP50 | **mAP50** | Δ so với YOLO26s | mAP50-95 | Train (phút) | Latency (ms) | Epoch tốt nhất |
 |---|---|---|---|---|---|---|---|---|---|
@@ -99,7 +156,7 @@ Cùng ảnh train (12.566 ảnh + 1.923 bản sao RFS), cùng siêu tham số, c
 
 Mốc này trong code và `runs.csv` ghi là "6000", nhưng thực tế là **5.822 ảnh**: toàn bộ ảnh train có nhãn helmet/no_helmet.
 
-### 5.3 Thêm dữ liệu thì tăng bao nhiêu (mAP50)
+### 6.3 Thêm dữ liệu thì tăng bao nhiêu (mAP50)
 
 | Model | 2.000 ảnh | 5.822 ảnh | Tăng thêm |
 |---|---|---|---|
@@ -115,15 +172,15 @@ Mốc này trong code và `runs.csv` ghi là "6000", nhưng thực tế là **5.
 - **Freeze** không tăng mAP50. Ở 5.822 ảnh còn giảm khoảng 0,02. Lợi ích duy nhất là train nhanh hơn 16–27%.
 - Chưa kết luận được "Transformer kém YOLO" nói chung, vì RF-DETR-S (B) chưa có số.
 
-### 5.4 So với bản train đầy đủ
+### 6.4 So với bản train đầy đủ
 
 YOLO26s 2 lớp, cùng bộ chấm: 5.822 ảnh đạt **0,8332**, bản đầy đủ (12.566 ảnh + RFS) đạt **0,9080** (+0,0748).
 Phần tăng này **không đến từ ảnh có nhãn nón mới**, vì mốc 5.822 đã dùng hết. Ba khả năng, chưa tách được:
 1. Bản đầy đủ có thêm 6.744 ảnh không có nhãn nón, giúp model bớt báo nhầm trên loại ảnh này (chiếm khoảng một nửa tập test).
 2. Bản đầy đủ có nhiều bước train hơn khoảng 2,5 lần.
-3. Nhãn bị thiếu (mục 8): bản đầy đủ học theo cách gán nhãn của dataset nên có thể được lợi khi chấm.
+3. Nhãn bị thiếu (mục 9): bản đầy đủ học theo cách gán nhãn của dataset nên có thể được lợi khi chấm.
 
-## 6. Thí nghiệm C: YOLO26l, 12 lớp, toàn bộ dữ liệu
+## 7. Thí nghiệm C: YOLO26l, 12 lớp, toàn bộ dữ liệu
 
 Câu hỏi: RF-DETR-S hơn YOLO26s do kiến trúc hay do to hơn? So với YOLO26l, model YOLO có cỡ gần RF-DETR-S.
 
@@ -158,7 +215,7 @@ Cùng tập test và pycocotools, nhưng khác môi trường (Kaggle torch 2.11
 - Lợi thế của RF-DETR-S nằm chủ yếu ở lớp khó như goggles, no_vest, no_gloves. **Riêng nón thì chênh chỉ khoảng 0,01.**
 - `no_boots` gần 0 ở mọi model: do quá ít mẫu, không phải lỗi model.
 
-## 7. Phần chưa có kết quả
+## 8. Phần chưa có kết quả
 
 ### B: RF-DETR-S khi ít dữ liệu
 
@@ -177,9 +234,9 @@ Cùng tập test và pycocotools, nhưng khác môi trường (Kaggle torch 2.11
 | v1.1 (split sạch), seed 1 | 0,5818 | 0,3347 | 0,8985 | 0,9156 | đang chạy |
 
 Ngưỡng đặt trước, theo độ lệch mAP50 test của từng run: ≤ 0,010 KHỚP; ≤ 0,030 LỆCH NHẸ; > 0,030 KHÔNG KHỚP.
-Tham khảo: bản 12 lớp ở mục 3 (v1.1, seed 0) đạt mAP50 12 lớp 0,5885, lệch +0,0094 so với số của anh Đạt.
+Tham khảo: bản 12 lớp ở mục 4 (v1.1, seed 0) đạt mAP50 12 lớp 0,5885, lệch +0,0094 so với số của anh Đạt.
 
-## 8. Hạn chế
+## 9. Hạn chế
 
 - **1 seed mỗi cấu hình**, chưa có khoảng tin cậy.
 - **Nhãn nón có thể bị thiếu nhiều.** "Nghi thiếu" là ảnh có nhãn mask/goggles (hoặc `no_`) nhưng không có nhãn nón, đếm tự động,
@@ -195,14 +252,14 @@ Tham khảo: bản 12 lớp ở mục 3 (v1.1, seed 0) đạt mAP50 12 lớp 0,5
 - So sánh YOLO với DETR là so **cả gói** (kiến trúc, pretrain, augmentation, learning rate), không chỉ kiến trúc.
 - Chưa thử trên ảnh camera nhà máy.
 
-## 9. Việc tiếp theo
+## 10. Việc tiếp theo
 
 1. Điền kết quả B và phần kiểm số anh Đạt khi chạy xong.
 2. Seed 1 cho 2 lớp và 12 lớp (khoảng 4 giờ GPU).
-3. YOLO26s với 5.822 ảnh nhưng số bước train bằng bản đầy đủ (khoảng 2 giờ GPU), để tách nguyên nhân ở mục 5.4.
+3. YOLO26s với 5.822 ảnh nhưng số bước train bằng bản đầy đủ (khoảng 2 giờ GPU), để tách nguyên nhân ở mục 6.4.
 4. Kiểm bằng mắt một mẫu ảnh test nghi thiếu nhãn nón.
 
-## 10. Bằng chứng
+## 11. Bằng chứng
 
 Notebook đã chạy, **có đầy đủ output của Kaggle**, nằm trong `evidence/` (hướng dẫn: `evidence/README.md`).
 Cả 16 dòng kết quả đều khớp giữa output trong notebook, `state.json` và `runs.csv`.
@@ -228,15 +285,16 @@ Cả 16 dòng kết quả đều khớp giữa output trong notebook, `state.jso
 
 File `.log` của `helmet-2cls-vs-12cls` và `tvy-a-ultra-lowdata` bị Kaggle cắt mất phần đầu; với hai kernel này, dùng output trong notebook làm bằng chứng.
 
-## 11. Nguồn số liệu
+## 12. Nguồn số liệu
 
 | Phần | File (trong `experiments/results/`) |
 |---|---|
-| Mục 3 | `helmet_2cls/state.json` |
-| Mục 4 | `helmet_2cls_musgd/state.json` |
-| Mục 5 | `tvy_a_ultra_lowdata/state.json`, `results/repro.json`, `runs/*/results.csv` |
-| Mục 6 | `tvy_c_yolo26l_full/state.json`; số của anh Dũng: `PROGRESS.md` |
-| Mục 7 | `ppe/benchmark/results/t4/yolo26s/state.json` trong repo anh Đạt |
-| Mục 8 | `helmet_2cls/results/label_check.csv` |
+| Mục 2 | Box từng lớp: `PROGRESS.md` (anh Dũng), 2 lớp nón khớp với `helmet_2cls/results/label_check.csv`; yêu cầu nhà máy: slide 4 `DDM501_AAP_Walkway_Compliance_v3` |
+| Mục 4 | `helmet_2cls/state.json` |
+| Mục 5 | `helmet_2cls_musgd/state.json` |
+| Mục 6 | `tvy_a_ultra_lowdata/state.json`, `results/repro.json`, `runs/*/results.csv` |
+| Mục 7 | `tvy_c_yolo26l_full/state.json`; số của anh Dũng: `PROGRESS.md` |
+| Mục 8 | `ppe/benchmark/results/t4/yolo26s/state.json` trong repo anh Đạt |
+| Mục 9 | `helmet_2cls/results/label_check.csv` |
 
 Thư viện: ultralytics 8.4.249, torch 2.11.0+cu130 (Kaggle).
