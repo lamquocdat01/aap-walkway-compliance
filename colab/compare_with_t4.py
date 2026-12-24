@@ -25,6 +25,8 @@ def load_runs(path, source):
     for key, r in state.items():
         if r.get("quick_test"):
             continue  # smoke tests are not results
+        if (r.get("hp") or {}).get("classes"):
+            continue  # class-subset runs: their mAP averages other classes, not comparable with the 12-class table
         rows.append({"source": source, "key": key, **r})
     return rows
 

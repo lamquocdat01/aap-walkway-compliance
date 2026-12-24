@@ -7,6 +7,8 @@ results/**/*.pt
 results/**/*.pth
 results/**/*.ckpt
 results/**/*.part
+# rescue area: checkpoints, torn downloads (*.ckpt.part.<pid>.<n>)
+results/**/resume/
 results/**/CURRENT_RUN.txt
 *.log
 dataset_meta/

@@ -1,0 +1,58 @@
+# Hướng 2 lớp: chỉ train helmet / no_helmet
+
+Đề xuất của Hoàng Hải và anh Đạt (21/12/2026): bỏ các lớp thừa, tập trung vào `helmet` và `no_helmet`.
+
+## 1. Có nên làm không?
+
+**Có, vì đúng nhu cầu nhà máy** (hành vi #1 và #5 chỉ hỏi về nón). Nhưng đừng kỳ vọng độ chính xác ở lớp nón tăng nhiều:
+
+- Hải đã đo YOLO26s (nhánh `haimodel`, `haimodel/experiments/results/BAO_CAO_SO_SANH.md` mục 4): mAP50 cặp nón
+  0,8999 (12 lớp) → 0,9058 (2 lớp), Δ +0,006, tức **ngang nhau** với 1 seed.
+- mAP tăng từ khoảng 0,57 lên khoảng 0,90 khi bỏ lớp **không phải là model tốt lên**: phép trung bình đã bỏ các lớp khó
+  (goggles, no_gloves, no_boots…). Chỉ được so AP của đúng 2 lớp nón giữa hai bên.
+
+**Phần chưa ai đo:** RF-DETR-S 2 lớp trên **toàn bộ** dữ liệu. Hải mới chạy RF-DETR-S với 2.000 và 5.822 ảnh.
+
+## 2. Mốc so sánh (12 lớp, đã có; Colab T4, seed 0, pycocotools, test v1.1 1.795 ảnh)
+
+| Run | helmet AP50 | no_helmet AP50 | Trung bình cặp |
+|---|---|---|---|
+| `h1_yolo26s_f0` | 0,9036 | 0,8956 | 0,8996 |
+| `h2_rfdetr-s` | 0,9130 | 0,9138 | **0,9134** |
+| `h2_rtdetr-l` | 0,9001 | 0,8820 | 0,8911 |
+
+## 3. Thí nghiệm
+
+| Run | Model | So với | Mục đích |
+|---|---|---|---|
+| `h3_yolo26s_2cls` | YOLO26s, 2 lớp | `h1_yolo26s_f0` | Lặp lại độc lập kết quả của Hải trên cùng môi trường với bảng 12 lớp |
+| `h3_rfdetr-s_2cls` | RF-DETR-S, 2 lớp | `h2_rfdetr-s` | Câu hỏi mới |
+
+Chỉ **nhãn** thay đổi. Ảnh train (12.566 + 1.923 bản sao RFS tính theo 12 lớp), siêu tham số, seed 0, thư viện và bộ chấm giữ
+nguyên. Box của 10 lớp kia bị bỏ; ảnh vẫn giữ làm nền.
+
+**Luật kết luận, đặt trước khi có kết quả** (Δ = 2 lớp − 12 lớp, AP50 trung bình cặp nón):
+
+| Δ | Kết luận |
+|---|---|
+| ≥ +0,02 | 2 lớp tốt hơn |
+| trong ±0,01 | ngang nhau: chọn 2 lớp vì gọn hơn và đúng nhu cầu |
+| ≤ −0,02 | 12 lớp tốt hơn |
+| còn lại | chưa rõ: cần thêm seed |
+
+**Hạn chế:** 1 seed; nhiều ảnh nghi thiếu nhãn nón (theo Hải: 520 / 1.795 ảnh test); chưa thử trên ảnh camera nhà máy.
+
+## 4. Lệnh (Docker + Colab)
+
+```powershell
+python colab/make_colab_notebook.py --tag h3_rfdetr-s_2cls --model rfdetr-s --classes helmet no_helmet
+docker exec aap-colab bash run_until_done.sh notebooks/h3_rfdetr-s_2cls.ipynb
+```
+
+`compare_with_t4.py` tự bỏ qua các run có `--classes`, để mAP 2 lớp không lẫn vào bảng 12 lớp.
+
+## 5. Kết quả
+
+Chưa có. Smoke test (`smoke_2cls_rfdetr-s`, 2 epoch, 10% ảnh đầu theo tên file, chỉ gồm nguồn dễ) chạy hết pipeline; **AP 0,98 của nó không dùng được**.
+
+Lưu ý: `data_counts` trong `state.json` là số box của dataset gốc 12 lớp, đếm trước khi lọc lớp.

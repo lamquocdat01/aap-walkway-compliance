@@ -123,6 +123,31 @@ if "v1fix" in DATA_COUNTS:
         f"v1fix test is {DATA_COUNTS['v1fix']['test']}, expected {tuple(V1FIX_TEST)}: not the dataset of the old runs"
 '''
 
+CLASSES = '''# optional class subset (HP["classes"]): only the LABELS change. prepare() has already chosen the RFS
+# copies from the 12-class labels, so the training images are identical to the 12-class run; boxes of the other
+# classes become background.
+KEEP = HP.get("classes")
+if KEEP:
+    _prepare_all = prepare
+    def prepare(variant):
+        dyaml = _prepare_all(variant); root = os.path.dirname(dyaml)
+        d = yaml.safe_load(open(dyaml)); names = [d["names"][k] for k in sorted(d["names"])]
+        if names == KEEP: return dyaml
+        new_id = {names.index(c): i for i, c in enumerate(KEEP)}
+        for sp in ("train", "val", "test"):
+            n_img = n_box = 0
+            for lf in glob.glob(f"{root}/{sp}/labels/*.txt"):
+                rows = [l.split() for l in open(lf) if l.strip()]
+                kept = [[str(new_id[int(v[0])]), *v[1:]] for v in rows if int(v[0]) in new_id]
+                with open(lf, "w") as f: f.write("".join(" ".join(v) + "\\n" for v in kept))
+                n_img += bool(kept); n_box += len(kept)
+            print(f"  {sp}: {n_box} boxes of {KEEP} in {n_img} images (of {len(os.listdir(f'{root}/{sp}/images'))})")
+        d["names"] = dict(enumerate(KEEP))
+        with open(dyaml, "w") as f: yaml.safe_dump(d, f, sort_keys=False)
+        return dyaml
+print("classes:", KEEP or "all 12")
+'''
+
 TRAIN = '''import gc, random, numpy as np, ultralytics
 from ultralytics import YOLO, RTDETR
 from PIL import Image
@@ -377,7 +402,8 @@ def build(tag, model, hp, variants, seeds, quick, dataset, budget, fetch_weights
     cfg = CONFIG.format(tag=tag, model=model, family=family, hp=hp, variants=variants, seeds=seeds, quick=quick,
                         dataset=dataset, budget=budget, fetch_weights=fetch_weights, v1fix_test=list(V1FIX_TEST))
     cells = [("markdown", title), ("code", cfg), ("code", SETUP), ("code", DOWNLOAD), ("code", DATA),
-             ("code", CHECK), ("code", T5_LIBCELL), ("code", TRAIN), ("code", PLOTS), ("code", SUMMARY)]
+             ("code", CHECK), ("code", T5_LIBCELL), ("code", CLASSES), ("code", TRAIN),
+             ("code", PLOTS), ("code", SUMMARY)]
     return {"cells": [{"cell_type": t, "metadata": {}, "source": s.splitlines(keepends=True),
                        **({"outputs": [], "execution_count": None} if t == "code" else {})} for t, s in cells],
             "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
@@ -409,6 +435,7 @@ def main(argv=None):
     ap.add_argument("--freeze", type=int, help="freeze the first N modules (Ultralytics freeze=N; 0 = full fine-tune)")
     ap.add_argument("--no-rfs", dest="rfs", action="store_const", const=False, help="no repeat-factor sampling")
     ap.add_argument("--cls-pw", type=float, help="Ultralytics cls_pw: class weights (1/count)**cls_pw, in [0, 1]")
+    ap.add_argument("--classes", nargs="+", help="train and score only these classes, e.g. helmet no_helmet")
     ap.add_argument("--variants", nargs="+", default=["v1.1"], choices=["v1.1", "v1fix"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0])
     ap.add_argument("--quick", action="store_true", help="smoke test: 2 epochs on 10%% of the data")
@@ -423,7 +450,7 @@ def main(argv=None):
     try:
         hp = resolve_hp(a.model, {k: getattr(a, k) for k in
                                   ("family", "weights", "epochs", "imgsz", "batch", "optimizer", "lr0", "patience",
-                                   "freeze", "rfs", "cls_pw")})
+                                   "freeze", "rfs", "cls_pw", "classes")})
     except ValueError as e:
         ap.error(str(e))
 
