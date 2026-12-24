@@ -1,0 +1,128 @@
+{
+ "train_images": 12566,
+ "rfs_copies": 1923,
+ "train_boxes": 35735,
+ "train_boxes_rfs": 42555,
+ "per_class": [
+  {
+   "class": "helmet",
+   "f_c": 0.3621,
+   "r_c": 1.0,
+   "img": 4550,
+   "img_rfs": 5259,
+   "box": 11058,
+   "box_rfs": 12268,
+   "x": 1.11
+  },
+  {
+   "class": "no_helmet",
+   "f_c": 0.1531,
+   "r_c": 1.0,
+   "img": 1924,
+   "img_rfs": 2032,
+   "box": 5775,
+   "box_rfs": 5926,
+   "x": 1.03
+  },
+  {
+   "class": "vest",
+   "f_c": 0.0947,
+   "r_c": 1.26,
+   "img": 1190,
+   "img_rfs": 1649,
+   "box": 1964,
+   "box_rfs": 2542,
+   "x": 1.29
+  },
+  {
+   "class": "no_vest",
+   "f_c": 0.0333,
+   "r_c": 2.12,
+   "img": 419,
+   "img_rfs": 840,
+   "box": 768,
+   "box_rfs": 1538,
+   "x": 2.0
+  },
+  {
+   "class": "gloves",
+   "f_c": 0.1311,
+   "r_c": 1.07,
+   "img": 1648,
+   "img_rfs": 1767,
+   "box": 3681,
+   "box_rfs": 3895,
+   "x": 1.06
+  },
+  {
+   "class": "no_gloves",
+   "f_c": 0.1566,
+   "r_c": 1.0,
+   "img": 1968,
+   "img_rfs": 2185,
+   "box": 4547,
+   "box_rfs": 4842,
+   "x": 1.06
+  },
+  {
+   "class": "goggles",
+   "f_c": 0.1912,
+   "r_c": 1.0,
+   "img": 2403,
+   "img_rfs": 2835,
+   "box": 2515,
+   "box_rfs": 2969,
+   "x": 1.18
+  },
+  {
+   "class": "no_goggles",
+   "f_c": 0.1732,
+   "r_c": 1.0,
+   "img": 2177,
+   "img_rfs": 2595,
+   "box": 2867,
+   "box_rfs": 3403,
+   "x": 1.19
+  },
+  {
+   "class": "boots",
+   "f_c": 0.0286,
+   "r_c": 2.29,
+   "img": 359,
+   "img_rfs": 718,
+   "box": 779,
+   "box_rfs": 1558,
+   "x": 2.0
+  },
+  {
+   "class": "no_boots",
+   "f_c": 0.0011,
+   "r_c": 11.6,
+   "img": 14,
+   "img_rfs": 56,
+   "box": 26,
+   "box_rfs": 104,
+   "x": 4.0
+  },
+  {
+   "class": "mask",
+   "f_c": 0.0269,
+   "r_c": 2.36,
+   "img": 338,
+   "img_rfs": 676,
+   "box": 828,
+   "box_rfs": 1656,
+   "x": 2.0
+  },
+  {
+   "class": "no_mask",
+   "f_c": 0.0644,
+   "r_c": 1.53,
+   "img": 809,
+   "img_rfs": 1618,
+   "box": 927,
+   "box_rfs": 1854,
+   "x": 2.0
+  }
+ ]
+}

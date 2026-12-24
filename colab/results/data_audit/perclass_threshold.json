@@ -1,0 +1,95 @@
+{
+ "YOLO26s f0": {
+  "global_thr": 0.35,
+  "test_global(P,R,F1)": [
+   0.7011,
+   0.7343,
+   0.7173
+  ],
+  "test_perclass(P,R,F1)": [
+   0.7147,
+   0.7155,
+   0.7151
+  ],
+  "perclass_thr": {
+   "helmet": 0.41,
+   "no_helmet": 0.37,
+   "vest": 0.64,
+   "no_vest": 0.55,
+   "gloves": 0.48,
+   "no_gloves": 0.1,
+   "goggles": 0.11,
+   "no_goggles": 0.3,
+   "boots": 0.54,
+   "no_boots": 0.05,
+   "mask": 0.54,
+   "no_mask": 0.66
+  },
+  "goggles_recall_global_vs_perclass": [
+   0.035,
+   0.077
+  ]
+ },
+ "RF-DETR-S": {
+  "global_thr": 0.48,
+  "test_global(P,R,F1)": [
+   0.7489,
+   0.7335,
+   0.7411
+  ],
+  "test_perclass(P,R,F1)": [
+   0.7174,
+   0.7657,
+   0.7408
+  ],
+  "perclass_thr": {
+   "helmet": 0.5,
+   "no_helmet": 0.56,
+   "vest": 0.56,
+   "no_vest": 0.53,
+   "gloves": 0.46,
+   "no_gloves": 0.15,
+   "goggles": 0.15,
+   "no_goggles": 0.38,
+   "boots": 0.38,
+   "no_boots": 0.29,
+   "mask": 0.41,
+   "no_mask": 0.45
+  },
+  "goggles_recall_global_vs_perclass": [
+   0.024,
+   0.262
+  ]
+ },
+ "RT-DETR-L": {
+  "global_thr": 0.6,
+  "test_global(P,R,F1)": [
+   0.7242,
+   0.7013,
+   0.7126
+  ],
+  "test_perclass(P,R,F1)": [
+   0.6802,
+   0.7145,
+   0.697
+  ],
+  "perclass_thr": {
+   "helmet": 0.63,
+   "no_helmet": 0.56,
+   "vest": 0.69,
+   "no_vest": 0.71,
+   "gloves": 0.6,
+   "no_gloves": 0.35,
+   "goggles": 0.3,
+   "no_goggles": 0.53,
+   "boots": 0.6,
+   "no_boots": 0.06,
+   "mask": 0.71,
+   "no_mask": 0.64
+  },
+  "goggles_recall_global_vs_perclass": [
+   0.064,
+   0.134
+  ]
+ }
+}

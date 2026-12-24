@@ -1,0 +1,7 @@
+d2_yolo26s_clspw_ap50_per_class.csv
+d2_yolo26s_clspw_runs.csv
+d2_yolo26s_clspw_summary.csv
+d2_yolo26s_clspw_v1.1_s0_results.csv
+d2_yolo26s_clspw_v1.1_s0_test_preds.json
+d2_yolo26s_clspw_v1.1_s0_val_preds.json
+state.json

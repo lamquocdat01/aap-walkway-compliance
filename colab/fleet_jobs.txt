@@ -1,0 +1,10 @@
+# fleet.sh job queue, priority order (one notebook tag per line; the notebook is notebooks/<tag>.ipynb)
+# short YOLO runs first: their rows are complete soonest; the two long Transformer runs fill the remaining quota
+# 20/12: the first account that gets a GPU goes to the job with the most GPU time left (RF-DETR-S ~14 epochs x 22 min),
+# f11 needs only ~3 epochs
+h2_rfdetr-s
+h2_rtdetr-l
+h1_yolo26s_f11
+h1_yolo26s_f0
+h1_yolo26s_f23
+h1_yolo26s_f5
