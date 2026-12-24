@@ -53,6 +53,25 @@ docker exec aap-colab bash run_until_done.sh notebooks/h3_rfdetr-s_2cls.ipynb
 
 ## 5. Kết quả
 
-Chưa có. Smoke test (`smoke_2cls_rfdetr-s`, 2 epoch, 10% ảnh đầu theo tên file, chỉ gồm nguồn dễ) chạy hết pipeline; **AP 0,98 của nó không dùng được**.
+### YOLO26s (xong 25/12/2026): ngang nhau
+
+AP50 trên test, pycocotools:
+
+| Run | helmet | no_helmet | Trung bình cặp |
+|---|---|---|---|
+| `h1_yolo26s_f0` (12 lớp) | 0,9036 | 0,8956 | 0,8996 |
+| `h3_yolo26s_2cls` (2 lớp) | 0,9096 | 0,8848 | 0,8972 |
+| Δ | +0,0060 | −0,0108 | **−0,0024** |
+
+- Δ nằm trong ±0,01, nên theo luật ở mục 3 là **ngang nhau**. Khớp với kết quả của Hải (+0,006, bộ chấm Ultralytics).
+- Theo từng lớp: `helmet` nhích lên, `no_helmet` (lớp dùng để cảnh báo) giảm nhẹ. Mới 1 seed, chưa đủ để coi là khác biệt thật.
+- Tốc độ và kích thước gần như không đổi: 15,64 so với 16,19 ms/ảnh (batch 1, T4); 9,95 so với 9,96 triệu tham số.
+- Kiểm tra: 30/30 epoch, 0 lỗi; sau khi lọc, test còn 2.802 box nón trong 901 / 1.795 ảnh, số ảnh còn lại là nền.
+
+### RF-DETR-S: đang chạy
+
+### Ghi chú
+
+Smoke test (`smoke_2cls_rfdetr-s`, 2 epoch, 10% ảnh đầu theo tên file, chỉ gồm nguồn dễ) chạy hết pipeline; **AP 0,98 của nó không dùng được**.
 
 Lưu ý: `data_counts` trong `state.json` là số box của dataset gốc 12 lớp, đếm trước khi lọc lớp.
