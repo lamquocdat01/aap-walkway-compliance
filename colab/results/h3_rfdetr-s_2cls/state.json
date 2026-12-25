@@ -1,0 +1,55 @@
+{
+ "h3_rfdetr-s_2cls_v1.1_s0": {
+  "model": "rfdetr-s",
+  "family": "rfdetr",
+  "variant": "v1.1",
+  "seed": 0,
+  "epochs_cfg": 30,
+  "quick_test": false,
+  "freeze": 0,
+  "gpu": "Tesla T4",
+  "platform": "colab",
+  "ultralytics": "8.4.249",
+  "torch": "2.14.1+cu130",
+  "hp": {
+   "weights": "RFDETRSmall",
+   "epochs": 30,
+   "imgsz": 640,
+   "batch": 8,
+   "grad_accum": 2,
+   "optimizer": "AdamW",
+   "lr0": 0.0001,
+   "patience": 10,
+   "classes": [
+    "helmet",
+    "no_helmet"
+   ]
+  },
+  "data_counts": {
+   "train": [
+    12566,
+    35735
+   ],
+   "val": [
+    3590,
+    10226
+   ],
+   "test": [
+    1795,
+    5216
+   ]
+  },
+  "train_min": 207.9,
+  "rfdetr": "1.13.2",
+  "coco_AP50_val": 0.957,
+  "coco_AP50_95_val": 0.6372,
+  "coco_AP50_test": 0.9098,
+  "coco_AP50_95_test": 0.4665,
+  "coco_ap50_test_per_class": {
+   "helmet": 0.912,
+   "no_helmet": 0.9076
+  },
+  "latency_ms_b1": 40.81,
+  "params_M": 32.02
+ }
+}

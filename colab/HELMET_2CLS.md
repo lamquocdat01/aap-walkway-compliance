@@ -11,7 +11,7 @@
 - mAP tăng từ khoảng 0,57 lên khoảng 0,90 khi bỏ lớp **không phải là model tốt lên**: phép trung bình đã bỏ các lớp khó
   (goggles, no_gloves, no_boots…). Chỉ được so AP của đúng 2 lớp nón giữa hai bên.
 
-**Phần chưa ai đo:** RF-DETR-S 2 lớp trên **toàn bộ** dữ liệu. Hải mới chạy RF-DETR-S với 2.000 và 5.822 ảnh.
+**Phần chưa ai đo:** RF-DETR-S 2 lớp trên **toàn bộ** dữ liệu. Hải mới chạy RF-DETR-S với 2.000 và 5.822 ảnh. (Nay đã đo, xem mục 5.)
 
 ## 2. Mốc so sánh (12 lớp, đã có; Colab T4, seed 0, pycocotools, test v1.1 1.795 ảnh)
 
@@ -68,21 +68,36 @@ AP50 trên test, pycocotools:
 - Tốc độ và kích thước gần như không đổi: 15,64 so với 16,19 ms/ảnh (batch 1, T4); 9,95 so với 9,96 triệu tham số.
 - Kiểm tra: 30/30 epoch, 0 lỗi; sau khi lọc, test còn 2.802 box nón trong 901 / 1.795 ảnh, số ảnh còn lại là nền.
 
-### RF-DETR-S: chưa xong, mới 5/30 epoch (25/12/2026)
+### RF-DETR-S (xong 25/12/2026): ngang nhau
 
-Colab ngắt máy sau khoảng 2 giờ và chưa cấp lại T4. Checkpoint epoch 5 đã lưu; script tự thử lại và sẽ chạy tiếp từ đó.
+| Run | helmet | no_helmet | Trung bình cặp |
+|---|---|---|---|
+| `h2_rfdetr-s` (12 lớp) | 0,9130 | 0,9138 | 0,9134 |
+| `h3_rfdetr-s_2cls` (2 lớp) | 0,9120 | 0,9076 | 0,9098 |
+| Δ | −0,0010 | −0,0062 | **−0,0036** |
 
-Điểm **val** tạm thời (`results/h3_rfdetr-s_2cls/partial_val_metrics.csv`):
+- Δ nằm trong ±0,01, nên theo luật ở mục 3 là **ngang nhau**, giống YOLO26s.
+- Dừng sớm sau epoch 15 (patience 10), tốt nhất ở epoch 5. Chạy qua 2 phiên Colab, resume từ epoch 5. 0 lỗi.
+- Latency 40,8 ms/ảnh (bản 12 lớp: 52,6), đo trên hai VM Colab khác nhau, nên chưa kết luận là nhanh hơn.
 
-| Epoch | mAP50 | mAP50-95 |
+### Khoảng tin cậy (bootstrap ghép cặp 1.000 lần theo ảnh test)
+
+`python colab/helmet_2cls_ci.py` → `results/compare/helmet_2cls_ci.json`. AP tự tính khớp pycocotools ở cả 4 run.
+
+| So sánh | Δ trung bình cặp [CI 95%] | Δ `no_helmet` [CI 95%] |
 |---|---|---|
-| 1 | 0,952 | 0,614 |
-| 2 | 0,955 | 0,627 |
-| 3 | 0,962 | 0,634 |
-| 4 | 0,959 | 0,634 |
-| 5 | 0,957 | 0,637 |
+| YOLO26s: 2 lớp − 12 lớp | −0,002 [−0,015; +0,009] | −0,011 [−0,034; +0,009] |
+| RF-DETR-S: 2 lớp − 12 lớp | −0,004 [−0,012; +0,004] | −0,006 [−0,019; +0,004] |
+| 2 lớp: RF-DETR-S − YOLO26s | **+0,013 [+0,001; +0,027]** | **+0,023 [+0,000; +0,047]** |
+| 12 lớp: RF-DETR-S − YOLO26s | **+0,014 [+0,005; +0,024]** | **+0,018 [+0,005; +0,032]** |
 
-**Chưa kết luận được:** đây là điểm val, còn mốc 0,9134 là điểm test. Điểm test chỉ có khi train xong.
+CI này chỉ đo độ bất định của tập test, không đo độ bất định do seed.
+
+### Kết luận chung
+
+- **Bỏ 10 lớp thừa không làm model bắt nón tốt hơn**, đúng ở cả hai kiến trúc. Chọn 2 lớp vì gọn và đúng nhu cầu.
+- **RF-DETR-S hơn YOLO26s một chút ở lớp nón** (khoảng +0,013; bản 2 lớp chỉ vừa qua mức có ý nghĩa), nhưng chậm hơn khoảng 2,6–3,3 lần.
+- **Trên thiết bị biên:** YOLO26s 2 lớp. **Có GPU và ưu tiên bắt `no_helmet`:** RF-DETR-S.
 
 ### Ghi chú
 
