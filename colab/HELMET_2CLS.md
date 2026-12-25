@@ -68,7 +68,21 @@ AP50 trên test, pycocotools:
 - Tốc độ và kích thước gần như không đổi: 15,64 so với 16,19 ms/ảnh (batch 1, T4); 9,95 so với 9,96 triệu tham số.
 - Kiểm tra: 30/30 epoch, 0 lỗi; sau khi lọc, test còn 2.802 box nón trong 901 / 1.795 ảnh, số ảnh còn lại là nền.
 
-### RF-DETR-S: đang chạy
+### RF-DETR-S: chưa xong, mới 5/30 epoch (25/12/2026)
+
+Colab ngắt máy sau khoảng 2 giờ và chưa cấp lại T4. Checkpoint epoch 5 đã lưu; script tự thử lại và sẽ chạy tiếp từ đó.
+
+Điểm **val** tạm thời (`results/h3_rfdetr-s_2cls/partial_val_metrics.csv`):
+
+| Epoch | mAP50 | mAP50-95 |
+|---|---|---|
+| 1 | 0,952 | 0,614 |
+| 2 | 0,955 | 0,627 |
+| 3 | 0,962 | 0,634 |
+| 4 | 0,959 | 0,634 |
+| 5 | 0,957 | 0,637 |
+
+**Chưa kết luận được:** đây là điểm val, còn mốc 0,9134 là điểm test. Điểm test chỉ có khi train xong.
 
 ### Ghi chú
 
