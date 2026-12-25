@@ -66,7 +66,10 @@ docker exec colab-cli colab sessions      # lần đầu: in ra URL + hỏi auth
     -v "D:/CODE/aap-walkway-compliance/colab/colab-cli-config-2:/root/.config/colab-cli" colab-cli
   ```
   Không chạy cùng một notebook từ hai container cùng lúc, vì cả hai sẽ ghi đè cùng `*_output.ipynb` và `results/<tag>/`.
-  Lưu ý ToS: Google có thể coi việc dùng nhiều tài khoản để lấy free-tier là lạm dụng.
+- **5 tài khoản Colab là của 5 người trong nhóm nghiên cứu**, không phải một người tạo nhiều tài khoản: tài khoản 1
+  (`aap-colab`, `colab-cli-config/`) là của chủ máy này; tài khoản 2–5 (`aap-colab-2` … `aap-colab-5`,
+  `colab-cli-config-2/` … `-5/`) là của 4 thành viên cùng làm thực nghiệm. Theo chủ máy (25/12/2026), AI/agent chạy
+  thực nghiệm của nhóm được dùng cả 5 tài khoản qua `fleet.sh`.
 
 ### Credential Kaggle
 
