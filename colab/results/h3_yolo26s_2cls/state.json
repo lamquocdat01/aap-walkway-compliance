@@ -1,0 +1,65 @@
+{
+ "h3_yolo26s_2cls_v1.1_s0": {
+  "model": "yolo26s",
+  "family": "yolo",
+  "variant": "v1.1",
+  "seed": 0,
+  "epochs_cfg": 30,
+  "quick_test": false,
+  "freeze": 0,
+  "gpu": "Tesla T4",
+  "platform": "colab",
+  "ultralytics": "8.4.249",
+  "torch": "2.14.1+cu130",
+  "hp": {
+   "weights": "yolo26s.pt",
+   "epochs": 30,
+   "imgsz": 640,
+   "batch": 16,
+   "optimizer": "auto",
+   "lr0": 0.01,
+   "patience": 10,
+   "classes": [
+    "helmet",
+    "no_helmet"
+   ]
+  },
+  "data_counts": {
+   "train": [
+    12566,
+    35735
+   ],
+   "val": [
+    3590,
+    10226
+   ],
+   "test": [
+    1795,
+    5216
+   ]
+  },
+  "trainable_frac": 1.0,
+  "train_min": 146.0,
+  "mAP50_val": 0.9393,
+  "mAP50_95_val": 0.6262,
+  "mAP50_test": 0.892,
+  "mAP50_95_test": 0.4553,
+  "P_test": 0.8256,
+  "R_test": 0.8815,
+  "ap50_test_per_class": {
+   "helmet": 0.8957,
+   "no_helmet": 0.8884
+  },
+  "infer_ms_test": 11.27,
+  "params_M": 9.95,
+  "coco_AP50_val": 0.9263,
+  "coco_AP50_95_val": 0.6032,
+  "coco_AP50_test": 0.8972,
+  "coco_AP50_95_test": 0.4656,
+  "coco_ap50_test_per_class": {
+   "helmet": 0.9096,
+   "no_helmet": 0.8848
+  },
+  "latency_ms_b1": 15.64
+ }
+}

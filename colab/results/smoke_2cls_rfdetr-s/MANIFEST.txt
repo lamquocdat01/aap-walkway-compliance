@@ -1,0 +1,8 @@
+smoke_2cls_rfdetr-s_ap50_per_class.csv
+smoke_2cls_rfdetr-s_runs.csv
+smoke_2cls_rfdetr-s_summary.csv
+smoke_2cls_rfdetr-s_v1.1_s0_best.pth
+smoke_2cls_rfdetr-s_v1.1_s0_metrics.csv
+smoke_2cls_rfdetr-s_v1.1_s0_test_preds.json
+smoke_2cls_rfdetr-s_v1.1_s0_val_preds.json
+state.json

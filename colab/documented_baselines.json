@@ -1,0 +1,23 @@
+{
+ "_about": "Numbers documented by the earlier runs (Dat's Kaggle runs). Reproduction targets for the Colab re-runs. Only v1.1 test, seed 0 unless noted. 'evaluator' tells which numbers are comparable.",
+ "yolo26s": {
+  "source": "ppe/benchmark/results/t4/yolo26s/state.json (t4_yolo26s_v1.1_s0); seeds 0,1 mean 0.5804 +- 0.0019",
+  "evaluator": "ultralytics",
+  "mAP50_test": 0.5791, "mAP50_95_test": 0.3357, "mAP50_val": 0.6607,
+  "seed_std_mAP50_test": 0.0019, "train_min": 119.1, "platform": "kaggle T4/P100"
+ },
+ "rtdetr-l": {
+  "source": "ppe/benchmark/results/t4/rtdetr-l/state.json (t4_rtdetr-l_v1.1_s0); single seed",
+  "evaluator": "ultralytics",
+  "mAP50_test": 0.5796, "mAP50_95_test": 0.3346, "mAP50_val": 0.6408,
+  "seed_std_mAP50_test": null, "train_min": 467.0, "platform": "kaggle T4/P100"
+ },
+ "rfdetr-s": {
+  "source": "colab/other-model-thinh.ipynb cell 3 output: Dat's T5 checkpoint_best_total.pth re-scored on PPE-Unified v1.1 test (1795 images); seed not recorded",
+  "evaluator": "pycocotools (12 classes, own matcher in Thinh's notebook)",
+  "coco_AP50_test": 0.6151, "coco_AP50_95_test": 0.3553,
+  "expected_note": "Thinh's notebook prints 'expected about 0.616 / 0.356' (Dat's T5 log value)",
+  "seed_std_mAP50_test": null, "train_min": null, "platform": "kaggle T4"
+ },
+ "tolerance_rule": "reproduced if |colab - documented| <= max(2 x seed std, 0.01) mAP50; with one seed only, 0.01 is used"
+}

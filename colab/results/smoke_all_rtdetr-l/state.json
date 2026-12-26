@@ -1,0 +1,71 @@
+{
+ "smoke_all_rtdetr-l_v1.1_s0": {
+  "model": "rtdetr-l",
+  "family": "rtdetr",
+  "variant": "v1.1",
+  "seed": 0,
+  "epochs_cfg": 30,
+  "quick_test": true,
+  "freeze": 0,
+  "gpu": "Tesla T4",
+  "platform": "colab",
+  "ultralytics": "8.4.249",
+  "torch": "2.14.1+cu130",
+  "hp": {
+   "weights": "rtdetr-l.pt",
+   "epochs": 30,
+   "imgsz": 640,
+   "batch": 8,
+   "optimizer": "AdamW",
+   "lr0": 0.0001,
+   "patience": 10
+  },
+  "data_counts": {
+   "train": [
+    12566,
+    35735
+   ],
+   "val": [
+    3590,
+    10226
+   ],
+   "test": [
+    1795,
+    5216
+   ]
+  },
+  "trainable_frac": 1.0,
+  "train_min": 3.4,
+  "mAP50_val": 0.0674,
+  "mAP50_95_val": 0.0381,
+  "mAP50_test": 0.0709,
+  "mAP50_95_test": 0.0436,
+  "P_test": 0.0297,
+  "R_test": 0.8637,
+  "ap50_test_per_class": {
+   "helmet": 0.0562,
+   "no_helmet": 0.0856
+  },
+  "infer_ms_test": 43.01,
+  "params_M": 32.83,
+  "coco_AP50_val": 0.0674,
+  "coco_AP50_95_val": 0.0381,
+  "coco_AP50_test": 0.071,
+  "coco_AP50_95_test": 0.0436,
+  "coco_ap50_test_per_class": {
+   "helmet": 0.0562,
+   "no_helmet": 0.0857,
+   "vest": null,
+   "no_vest": null,
+   "gloves": null,
+   "no_gloves": null,
+   "goggles": null,
+   "no_goggles": null,
+   "boots": null,
+   "no_boots": null,
+   "mask": null,
+   "no_mask": null
+  },
+  "latency_ms_b1": 27.45
+ }
+}

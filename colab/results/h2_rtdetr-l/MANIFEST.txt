@@ -1,0 +1,8 @@
+h2_rtdetr-l_ap50_per_class.csv
+h2_rtdetr-l_runs.csv
+h2_rtdetr-l_summary.csv
+h2_rtdetr-l_v1.1_s0_best.pt
+h2_rtdetr-l_v1.1_s0_results.csv
+h2_rtdetr-l_v1.1_s0_test_preds.json
+h2_rtdetr-l_v1.1_s0_val_preds.json
+state.json

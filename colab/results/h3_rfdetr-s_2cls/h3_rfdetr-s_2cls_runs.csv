@@ -1,0 +1,2 @@
+model,family,variant,seed,epochs_cfg,quick_test,freeze,gpu,platform,ultralytics,torch,train_min,rfdetr,coco_AP50_val,coco_AP50_95_val,coco_AP50_test,coco_AP50_95_test,latency_ms_b1,params_M
+rfdetr-s,rfdetr,v1.1,0,30,False,0,Tesla T4,colab,8.4.249,2.14.1+cu130,207.9,1.13.2,0.957,0.6372,0.9098,0.4665,40.81,32.02

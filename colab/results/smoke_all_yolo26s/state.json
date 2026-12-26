@@ -1,0 +1,72 @@
+{
+ "smoke_all_yolo26s_v1.1_s0": {
+  "model": "yolo26s",
+  "family": "yolo",
+  "variant": "v1.1",
+  "seed": 0,
+  "epochs_cfg": 30,
+  "quick_test": true,
+  "freeze": 11,
+  "gpu": "Tesla T4",
+  "platform": "colab",
+  "ultralytics": "8.4.249",
+  "torch": "2.14.1+cu130",
+  "hp": {
+   "weights": "yolo26s.pt",
+   "epochs": 30,
+   "imgsz": 640,
+   "batch": 16,
+   "optimizer": "auto",
+   "lr0": 0.01,
+   "patience": 10,
+   "freeze": 11
+  },
+  "data_counts": {
+   "train": [
+    12566,
+    35735
+   ],
+   "val": [
+    3590,
+    10226
+   ],
+   "test": [
+    1795,
+    5216
+   ]
+  },
+  "trainable_frac": 0.4535,
+  "train_min": 1.3,
+  "mAP50_val": 0.9364,
+  "mAP50_95_val": 0.5831,
+  "mAP50_test": 0.9516,
+  "mAP50_95_test": 0.6173,
+  "P_test": 0.9422,
+  "R_test": 0.8908,
+  "ap50_test_per_class": {
+   "helmet": 0.9477,
+   "no_helmet": 0.9556
+  },
+  "infer_ms_test": 10.21,
+  "params_M": 9.96,
+  "coco_AP50_val": 0.9251,
+  "coco_AP50_95_val": 0.5855,
+  "coco_AP50_test": 0.9467,
+  "coco_AP50_95_test": 0.6138,
+  "coco_ap50_test_per_class": {
+   "helmet": 0.9497,
+   "no_helmet": 0.9437,
+   "vest": null,
+   "no_vest": null,
+   "gloves": null,
+   "no_gloves": null,
+   "goggles": null,
+   "no_goggles": null,
+   "boots": null,
+   "no_boots": null,
+   "mask": null,
+   "no_mask": null
+  },
+  "latency_ms_b1": 17.2
+ }
+}

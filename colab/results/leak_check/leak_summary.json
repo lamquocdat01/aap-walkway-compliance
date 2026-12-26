@@ -1,0 +1,39 @@
+{
+ "v1.1": {
+  "test_images": 1795,
+  "trainval_images": 16156,
+  "md5_exact_test_images": 0,
+  "phash_test_images_dist<=0": 0,
+  "phash_test_images_dist<=4": 146,
+  "phash_test_images_dist<=8": 541,
+  "dinov2_test_images_cos>=0.98": 3,
+  "dinov2_test_images_cos>=0.95": 82,
+  "dinov2_test_images_cos>=0.90": 304,
+  "dinov2_pairs_cos>=0.98": 5,
+  "dinov2_pairs_cos>=0.95": 1393,
+  "dinov2_nearest_cos_p50_p99_max": [
+   0.8092,
+   0.9708,
+   0.9933
+  ]
+ },
+ "v1fix": {
+  "test_images": 1795,
+  "trainval_images": 16156,
+  "md5_exact_test_images": 0,
+  "phash_test_images_dist<=0": 233,
+  "phash_test_images_dist<=4": 749,
+  "phash_test_images_dist<=8": 1099,
+  "dinov2_test_images_cos>=0.98": 180,
+  "dinov2_test_images_cos>=0.95": 467,
+  "dinov2_test_images_cos>=0.90": 939,
+  "dinov2_pairs_cos>=0.98": 6468,
+  "dinov2_pairs_cos>=0.95": 20998,
+  "dinov2_nearest_cos_p50_p99_max": [
+   0.9056,
+   0.9992,
+   1.0
+  ]
+ },
+ "note": "v1fix is the positive control (known leaky). Counts are test images whose nearest train/val image passes the threshold; phash includes the flipped test image."
+}

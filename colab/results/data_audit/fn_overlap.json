@@ -1,0 +1,441 @@
+{
+ "test_boxes": 5216,
+ "thresholds_val": {
+  "YOLO26s f0": 0.35,
+  "RF-DETR-S": 0.48,
+  "RT-DETR-L": 0.6
+ },
+ "recall": {
+  "YOLO26s f0": 0.7343,
+  "RF-DETR-S": 0.7335,
+  "RT-DETR-L": 0.7013
+ },
+ "missed_at_any_score": {
+  "YOLO26s f0": 827,
+  "RF-DETR-S": 110,
+  "RT-DETR-L": 203
+ },
+ "pairs": {
+  "YOLO26s f0 | RF-DETR-S": {
+   "FN_YOLO26s f0": 1386,
+   "FN_RF-DETR-S": 1390,
+   "both_miss": 1177,
+   "only_YOLO26s f0_miss": 209,
+   "only_RF-DETR-S_miss": 213,
+   "jaccard_FN": 0.736,
+   "both_miss_if_independent": 369.4,
+   "share_of_FN_A_also_missed_by_B": 0.849,
+   "oracle_union_recall": 0.7743,
+   "best_single_recall": 0.7343,
+   "both_miss_at_any_score": 83,
+   "per_class (A=YOLO26s f0, B=RF-DETR-S)": {
+    "helmet": {
+     "n": 1974,
+     "both": 94,
+     "only_A": 83,
+     "only_B": 64
+    },
+    "no_helmet": {
+     "n": 828,
+     "both": 43,
+     "only_A": 19,
+     "only_B": 12
+    },
+    "vest": {
+     "n": 360,
+     "both": 24,
+     "only_A": 12,
+     "only_B": 24
+    },
+    "no_vest": {
+     "n": 151,
+     "both": 48,
+     "only_A": 13,
+     "only_B": 29
+    },
+    "gloves": {
+     "n": 412,
+     "both": 84,
+     "only_A": 21,
+     "only_B": 12
+    },
+    "no_gloves": {
+     "n": 407,
+     "both": 251,
+     "only_A": 26,
+     "only_B": 17
+    },
+    "goggles": {
+     "n": 455,
+     "both": 434,
+     "only_A": 5,
+     "only_B": 10
+    },
+    "no_goggles": {
+     "n": 267,
+     "both": 141,
+     "only_A": 19,
+     "only_B": 19
+    },
+    "boots": {
+     "n": 107,
+     "both": 23,
+     "only_A": 3,
+     "only_B": 3
+    },
+    "no_boots": {
+     "n": 4,
+     "both": 4,
+     "only_A": 0,
+     "only_B": 0
+    },
+    "mask": {
+     "n": 119,
+     "both": 8,
+     "only_A": 7,
+     "only_B": 13
+    },
+    "no_mask": {
+     "n": 132,
+     "both": 23,
+     "only_A": 1,
+     "only_B": 10
+    }
+   },
+   "per_source": {
+    "a": {
+     "n": 1388,
+     "both": 53,
+     "only_A": 55,
+     "only_B": 19
+    },
+    "b": {
+     "n": 1430,
+     "both": 315,
+     "only_A": 56,
+     "only_B": 105
+    },
+    "c": {
+     "n": 2398,
+     "both": 809,
+     "only_A": 98,
+     "only_B": 89
+    }
+   },
+   "per_size": {
+    "<32px": {
+     "n": 527,
+     "both": 197,
+     "only_A": 23,
+     "only_B": 29
+    },
+    "32-96px": {
+     "n": 3371,
+     "both": 804,
+     "only_A": 134,
+     "only_B": 122
+    },
+    ">=96px": {
+     "n": 1318,
+     "both": 176,
+     "only_A": 52,
+     "only_B": 62
+    }
+   }
+  },
+  "YOLO26s f0 | RT-DETR-L": {
+   "FN_YOLO26s f0": 1386,
+   "FN_RT-DETR-L": 1558,
+   "both_miss": 1224,
+   "only_YOLO26s f0_miss": 162,
+   "only_RT-DETR-L_miss": 334,
+   "jaccard_FN": 0.712,
+   "both_miss_if_independent": 414.0,
+   "share_of_FN_A_also_missed_by_B": 0.883,
+   "oracle_union_recall": 0.7653,
+   "best_single_recall": 0.7343,
+   "both_miss_at_any_score": 165,
+   "per_class (A=YOLO26s f0, B=RT-DETR-L)": {
+    "helmet": {
+     "n": 1974,
+     "both": 97,
+     "only_A": 80,
+     "only_B": 90
+    },
+    "no_helmet": {
+     "n": 828,
+     "both": 53,
+     "only_A": 9,
+     "only_B": 42
+    },
+    "vest": {
+     "n": 360,
+     "both": 30,
+     "only_A": 6,
+     "only_B": 36
+    },
+    "no_vest": {
+     "n": 151,
+     "both": 45,
+     "only_A": 16,
+     "only_B": 31
+    },
+    "gloves": {
+     "n": 412,
+     "both": 93,
+     "only_A": 12,
+     "only_B": 27
+    },
+    "no_gloves": {
+     "n": 407,
+     "both": 265,
+     "only_A": 12,
+     "only_B": 49
+    },
+    "goggles": {
+     "n": 455,
+     "both": 423,
+     "only_A": 16,
+     "only_B": 3
+    },
+    "no_goggles": {
+     "n": 267,
+     "both": 153,
+     "only_A": 7,
+     "only_B": 28
+    },
+    "boots": {
+     "n": 107,
+     "both": 25,
+     "only_A": 1,
+     "only_B": 2
+    },
+    "no_boots": {
+     "n": 4,
+     "both": 4,
+     "only_A": 0,
+     "only_B": 0
+    },
+    "mask": {
+     "n": 119,
+     "both": 12,
+     "only_A": 3,
+     "only_B": 9
+    },
+    "no_mask": {
+     "n": 132,
+     "both": 24,
+     "only_A": 0,
+     "only_B": 17
+    }
+   },
+   "per_source": {
+    "a": {
+     "n": 1388,
+     "both": 64,
+     "only_A": 44,
+     "only_B": 49
+    },
+    "b": {
+     "n": 1430,
+     "both": 323,
+     "only_A": 48,
+     "only_B": 129
+    },
+    "c": {
+     "n": 2398,
+     "both": 837,
+     "only_A": 70,
+     "only_B": 156
+    }
+   },
+   "per_size": {
+    "<32px": {
+     "n": 527,
+     "both": 199,
+     "only_A": 21,
+     "only_B": 56
+    },
+    "32-96px": {
+     "n": 3371,
+     "both": 837,
+     "only_A": 101,
+     "only_B": 202
+    },
+    ">=96px": {
+     "n": 1318,
+     "both": 188,
+     "only_A": 40,
+     "only_B": 76
+    }
+   }
+  },
+  "RF-DETR-S | RT-DETR-L": {
+   "FN_RF-DETR-S": 1390,
+   "FN_RT-DETR-L": 1558,
+   "both_miss": 1217,
+   "only_RF-DETR-S_miss": 173,
+   "only_RT-DETR-L_miss": 341,
+   "jaccard_FN": 0.703,
+   "both_miss_if_independent": 415.2,
+   "share_of_FN_A_also_missed_by_B": 0.876,
+   "oracle_union_recall": 0.7667,
+   "best_single_recall": 0.7335,
+   "both_miss_at_any_score": 52,
+   "per_class (A=RF-DETR-S, B=RT-DETR-L)": {
+    "helmet": {
+     "n": 1974,
+     "both": 97,
+     "only_A": 61,
+     "only_B": 90
+    },
+    "no_helmet": {
+     "n": 828,
+     "both": 47,
+     "only_A": 8,
+     "only_B": 48
+    },
+    "vest": {
+     "n": 360,
+     "both": 35,
+     "only_A": 13,
+     "only_B": 31
+    },
+    "no_vest": {
+     "n": 151,
+     "both": 58,
+     "only_A": 19,
+     "only_B": 18
+    },
+    "gloves": {
+     "n": 412,
+     "both": 84,
+     "only_A": 12,
+     "only_B": 36
+    },
+    "no_gloves": {
+     "n": 407,
+     "both": 256,
+     "only_A": 12,
+     "only_B": 58
+    },
+    "goggles": {
+     "n": 455,
+     "both": 423,
+     "only_A": 21,
+     "only_B": 3
+    },
+    "no_goggles": {
+     "n": 267,
+     "both": 149,
+     "only_A": 11,
+     "only_B": 32
+    },
+    "boots": {
+     "n": 107,
+     "both": 24,
+     "only_A": 2,
+     "only_B": 3
+    },
+    "no_boots": {
+     "n": 4,
+     "both": 4,
+     "only_A": 0,
+     "only_B": 0
+    },
+    "mask": {
+     "n": 119,
+     "both": 11,
+     "only_A": 10,
+     "only_B": 10
+    },
+    "no_mask": {
+     "n": 132,
+     "both": 29,
+     "only_A": 4,
+     "only_B": 12
+    }
+   },
+   "per_source": {
+    "a": {
+     "n": 1388,
+     "both": 50,
+     "only_A": 22,
+     "only_B": 63
+    },
+    "b": {
+     "n": 1430,
+     "both": 351,
+     "only_A": 69,
+     "only_B": 101
+    },
+    "c": {
+     "n": 2398,
+     "both": 816,
+     "only_A": 82,
+     "only_B": 177
+    }
+   },
+   "per_size": {
+    "<32px": {
+     "n": 527,
+     "both": 203,
+     "only_A": 23,
+     "only_B": 52
+    },
+    "32-96px": {
+     "n": 3371,
+     "both": 824,
+     "only_A": 102,
+     "only_B": 215
+    },
+    ">=96px": {
+     "n": 1318,
+     "both": 190,
+     "only_A": 48,
+     "only_B": 74
+    }
+   }
+  }
+ },
+ "single_map50": {
+  "YOLO26s f0": {
+   "val": 0.6317,
+   "test": 0.5665
+  },
+  "RF-DETR-S": {
+   "val": 0.7266,
+   "test": 0.6315
+  },
+  "RT-DETR-L": {
+   "val": 0.6555,
+   "test": 0.5734
+  }
+ },
+ "wbf": {
+  "RF-DETR-S + YOLO26s f0": {
+   "chosen_on_val": {
+    "weights": [
+     2,
+     1
+    ],
+    "iou_thr": 0.7,
+    "val_map50": 0.6823
+   },
+   "test_map50": 0.5938,
+   "gain_vs_best_single_test": -0.0377
+  },
+  "RF-DETR-S + RT-DETR-L": {
+   "chosen_on_val": {
+    "weights": [
+     3,
+     1
+    ],
+    "iou_thr": 0.7,
+    "val_map50": 0.5293
+   },
+   "test_map50": 0.4761,
+   "gain_vs_best_single_test": -0.1554
+  }
+ }
+}

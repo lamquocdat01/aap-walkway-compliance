@@ -1,0 +1,2 @@
+model,family,variant,seed,epochs_cfg,quick_test,freeze,gpu,platform,ultralytics,torch,resumed,trainable_frac,train_min,mAP50_val,mAP50_95_val,mAP50_test,mAP50_95_test,P_test,R_test,infer_ms_test,params_M,coco_AP50_val,coco_AP50_95_val,coco_AP50_test,coco_AP50_95_test,latency_ms_b1
+yolo26s,yolo,v1.1,0,30,False,0,Tesla T4,colab,8.4.249,2.14.1+cu130,True,1.0,17.6,0.668,0.4085,0.5822,0.3351,0.67,0.6046,11.05,9.96,0.6393,0.3903,0.5653,0.3258,16.75

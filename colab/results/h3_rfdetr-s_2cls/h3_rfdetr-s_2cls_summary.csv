@@ -1,0 +1,4 @@
+,coco_AP50_test,coco_AP50_test,coco_AP50_test,coco_AP50_95_test,coco_AP50_95_test,coco_AP50_95_test
+,mean,std,count,mean,std,count
+variant,,,,,,
+v1.1,0.9098,,1,0.4665,,1

@@ -1,0 +1,8 @@
+h1_yolo26s_f11_ap50_per_class.csv
+h1_yolo26s_f11_runs.csv
+h1_yolo26s_f11_summary.csv
+h1_yolo26s_f11_v1.1_s0_best.pt
+h1_yolo26s_f11_v1.1_s0_results.csv
+h1_yolo26s_f11_v1.1_s0_test_preds.json
+h1_yolo26s_f11_v1.1_s0_val_preds.json
+state.json

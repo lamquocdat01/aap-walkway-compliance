@@ -1,0 +1,25 @@
+# Google account tokens of colab-cli (token.json) and debug logs that may contain bearer tokens
+colab-cli-config*/
+# third-party API tokens (Kaggle ...)
+.kaggle_secrets/
+# model weights and resume checkpoints are downloaded, never committed
+results/**/*.pt
+results/**/*.pth
+results/**/*.ckpt
+results/**/*.part
+# rescue area: checkpoints, torn downloads (*.ckpt.part.<pid>.<n>)
+results/**/resume/
+results/**/CURRENT_RUN.txt
+*.log
+dataset_meta/
+kaggle_resume/
+# raw COCO predictions: ~800 MB in total, two files above GitHub's 100 MB limit (share them outside git)
+results/**/*_preds.json
+# extracted copy of labels_v11.tar.gz (~18,000 small files)
+results/data_audit/v1.1/
+# galleries with embedded dataset photos; the JSON/CSV next to them hold the numbers
+results/**/*.html
+# scheduler runtime files (pids, locks, stdout)
+results/.fleet/
+results/*.stdout
+results/supervisor.out

@@ -1,0 +1,8 @@
+h2_rfdetr-s_ap50_per_class.csv
+h2_rfdetr-s_runs.csv
+h2_rfdetr-s_summary.csv
+h2_rfdetr-s_v1.1_s0_best.pth
+h2_rfdetr-s_v1.1_s0_metrics.csv
+h2_rfdetr-s_v1.1_s0_test_preds.json
+h2_rfdetr-s_v1.1_s0_val_preds.json
+state.json
