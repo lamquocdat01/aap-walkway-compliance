@@ -10,7 +10,7 @@
 **Mục lục:** Bảng chốt · A. Thông số train · B. Dữ liệu và mất cân bằng lớp · C. Chống rò rỉ · D. Kiểm toán dữ liệu và ablation · E. False Negative / Ensemble · **F. Hướng 2 lớp helmet / no_helmet** · 1–3. Mục tiêu, trạng thái, kết quả chi tiết · 4. Nhật ký · 5. Kaggle (đã bỏ) · 6. Lệnh
 
 **Tóm tắt các mốc mới (20–25/12):**
-- **Mục F. Hướng 2 lớp (25/12):** chỉ train `helmet` / `no_helmet` cho kết quả **ngang** bản 12 lớp ở cả YOLO26s (−0,002) và RF-DETR-S (−0,004). Chọn 2 lớp vì gọn, không phải vì chính xác hơn.
+- **Mục F. Hướng 2 lớp (25/12):** chỉ train `helmet` / `no_helmet` cho kết quả **ngang** bản 12 lớp ở cả YOLO26s (−0,002) và RF-DETR-S (−0,004). Ở mức ảnh, YOLO26s 2 lớp kém hơn một chút. Lý do chọn 2 lớp chỉ là gọn.
 - **Mục C. Chống rò rỉ test:** split v1.1 sạch trên pixel, chỉ 1 cặp gần trùng trong 1.795 ảnh test.
 - **Mục D. Kiểm toán dữ liệu:**
   - Bảng chính được chấm lại độc lập từ nhãn gốc: khớp pycocotools.
@@ -19,7 +19,7 @@
   - Lỗi tập trung ở nhãn goggles / no_gloves và vật nhỏ.
 - **Mục E. Ensemble:** các model bỏ sót **cùng** đối tượng (Jaccard FN 0,74), ensemble tốt nhất chỉ +0,24 điểm → **không làm Ensemble, đổi hướng** sang ngưỡng theo class, chuẩn hoá nhãn, độ phân giải cao hơn.
 
-## ⭐ BẢNG KẾT QUẢ CHỐT: BASELINE (PPE_04 của anh Đạt) + 6 MODEL (đã đo xong, không cần chạy lại)
+## ⭐ BẢNG KẾT QUẢ CHỐT: BASELINE (PPE_04 của anh Đạt) + 6 MODEL + 2 ABLATION + 2 RUN 2 LỚP (đã đo xong, không cần chạy lại)
 
 **Điều kiện đo:**
 
@@ -31,7 +31,7 @@
 | Checkpoint | tốt nhất trên val |
 | Thư viện | ultralytics 8.4.249, rfdetr 1.13.2, torch 2.14.1+cu130 |
 
-### BẢNG CHÍNH: mỗi model một dòng
+### BẢNG CHÍNH (1): 12 lớp, mỗi model một dòng
 
 | # | Model | Kiến trúc / phương pháp phát hiện | Record train | Record test | Thông số train ⁶ | Xử lý mất cân bằng class | **mAP@50** | **Accuracy** | **Precision** | **Recall** | **F1** | **AUC-ROC** | **Log loss** |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -40,8 +40,26 @@
 | 3 | YOLO26s, freeze 5 | CNN, one-stage (họ YOLO), anchor-free; backbone + neck CNN; end-to-end, không cần NMS (YOLO26) | như #2 | như #2 | epochs 30 (patience 10; tốt nhất epoch 21)<br>batch 16 · imgsz 640<br>optimizer `auto` → AdamW; lr0 0,01 khai báo, `auto` dùng thực tế 0,000625<br>lrf 0,01 · weight_decay 0,0005 · warmup_epochs 3<br>cos_lr False<br>mosaic 1,0 · mixup 0,0 · scale 0,5 · translate 0,1 · fliplr 0,5 · close_mosaic 10<br>seed 0<br>freeze 5 module đầu, train 97% tham số | như #2 | 0,5638 | 0,7465 | 0,6609 | 0,8403 | 0,7399 | 0,8382 | 0,5219 |
 | 4 | YOLO26s, freeze 11 | CNN, one-stage (họ YOLO), anchor-free; backbone + neck CNN; end-to-end, không cần NMS (YOLO26) | như #2 | như #2 | epochs 30 (patience 10; tốt nhất epoch 30)<br>batch 16 · imgsz 640<br>optimizer `auto` → AdamW; lr0 0,01 khai báo, `auto` dùng thực tế 0,000625<br>lrf 0,01 · weight_decay 0,0005 · warmup_epochs 3<br>cos_lr False<br>mosaic 1,0 · mixup 0,0 · scale 0,5 · translate 0,1 · fliplr 0,5 · close_mosaic 10<br>seed 0<br>freeze 11 module (cả backbone), train 45% | như #2 | 0,5551 | 0,7265 | 0,6525 | 0,7753 | 0,7086 | 0,8153 | 0,5524 |
 | 5 | YOLO26s, freeze 23 | CNN, one-stage (họ YOLO), anchor-free; backbone + neck CNN; end-to-end, không cần NMS (YOLO26) | như #2 | như #2 | epochs 30 (patience 10; tốt nhất epoch 30)<br>batch 16 · imgsz 640<br>optimizer `auto` → AdamW; lr0 0,01 khai báo, `auto` dùng thực tế 0,000625<br>lrf 0,01 · weight_decay 0,0005 · warmup_epochs 3<br>cos_lr False<br>mosaic 1,0 · mixup 0,0 · scale 0,5 · translate 0,1 · fliplr 0,5 · close_mosaic 10<br>seed 0<br>freeze 23 module (chỉ train head), train 9% | như #2 | 0,4145 | 0,6641 | 0,6303 | 0,5247 | 0,5726 | 0,7320 | 0,6755 |
-| 6 | **RF-DETR-S** | **Transformer-based, họ DETR; backbone DINOv2** (ViT-S windowed, patch 16, đặc trưng P4); decoder 3 lớp, 300 query; **end-to-end object detection** (ghép cặp Hungarian, không NMS) | như #2 | như #2 | epochs 30 tối đa (patience 10), dừng sớm ở 18, tốt nhất epoch 7<br>batch 8 × grad_accum 2 = 16 · imgsz 640<br>optimizer AdamW; lr0 1e-4 (lr_encoder 1,5e-4, ViT layer decay 0,8)<br>lrf: không có (lr_scheduler `step`) · weight_decay 0,0001 · warmup_epochs 0<br>cos_lr: không (scheduler `step`)<br>mosaic: không có · mixup: không có · close_mosaic: không áp dụng<br>scale: multi-scale theo batch + scale_jitter + expanded_scales · translate: không có tham số riêng · fliplr: theo augmentation mặc định rfdetr 1.13.2 (`aug_config=None`)<br>seed 0<br>EMA 0,993; train 100% | RFS như #2; loss mặc định RF-DETR, không class weight | 0,6315 | **0,7577** | **0,6690** | **0,8610** | **0,7530** | **0,8536** | **0,4710** |
+| 6 | **RF-DETR-S** | **Transformer-based, họ DETR; backbone DINOv2** (ViT-S windowed, patch 16, đặc trưng P4); decoder 3 lớp, 300 query; **end-to-end object detection** (ghép cặp Hungarian, không NMS) | như #2 | như #2 | epochs 30 tối đa (patience 10), dừng sớm ở 18, tốt nhất epoch 7<br>batch 8 × grad_accum 2 = 16 · imgsz 640<br>optimizer AdamW; lr0 1e-4 (lr_encoder 1,5e-4, ViT layer decay 0,8)<br>lrf: không có (lr_scheduler `step`) · weight_decay 0,0001 · warmup_epochs 0<br>cos_lr: không (scheduler `step`)<br>mosaic: không có · mixup: không có · close_mosaic: không áp dụng<br>scale: multi-scale theo batch + scale_jitter + expanded_scales · translate: không có tham số riêng · fliplr: theo augmentation mặc định rfdetr 1.13.2 (`aug_config=None`)<br>seed 0<br>EMA 0,993; train 100% | RFS như #2; loss mặc định RF-DETR, không class weight | **0,6315** | **0,7577** | 0,6690 | **0,8610** | **0,7530** | **0,8536** | **0,4710** |
 | 7 | RT-DETR-L | **Transformer-based, họ DETR** (RT-DETR): backbone CNN HGNetv2 + hybrid encoder + transformer decoder; **end-to-end object detection** (không NMS) | như #2 | như #2 | epochs 30 tối đa (patience 10), dừng sớm ở 24, tốt nhất epoch 14<br>batch 8 · imgsz 640<br>optimizer AdamW; lr0 0,0001<br>lrf 0,01 · weight_decay 0,0005 · warmup_epochs 3<br>cos_lr False<br>mosaic 1,0 · mixup 0,0 · scale 0,5 · translate 0,1 · fliplr 0,5 · close_mosaic 10<br>seed 0<br>train 100% | như #2 | 0,5734 | 0,7287 | 0,6560 | 0,7727 | 0,7096 | 0,8296 | 0,5467 |
+| 8 | YOLO26s, **không RFS** (ablation) | CNN, one-stage (họ YOLO), như #2 | 12.566 ảnh / 35.735 box, PPE-Unified v1.1 (không nhân bản) | như #2 | epochs 30 (patience 10; tốt nhất epoch 28)<br>các thông số còn lại như #2 (seed 0, freeze 0) | **Không xử lý gì** (không RFS, không class weight) | 0,5653 | 0,7487 | **0,6713** | 0,8117 | 0,7349 | 0,8309 | 0,5446 |
+| 9 | YOLO26s, **RFS + class weight** (ablation) | CNN, one-stage (họ YOLO), như #2 | như #2 | như #2 | epochs 30 (patience 10; tốt nhất epoch 22)<br>các thông số còn lại như #2 (seed 0, freeze 0) | RFS như #2 + class-weighted loss `cls_pw=0,5` (no_boots ×3,87) | 0,5717 | 0,7237 | 0,6370 | 0,8273 | 0,7198 | 0,8268 | 0,5215 |
+
+### BẢNG CHÍNH (2): hướng 2 lớp nón, so với bản 12 lớp
+
+**Không so bảng này với bảng trên.** Ở đây chỉ chấm `helmet` / `no_helmet`, và ảnh "vi phạm" là ảnh có ít nhất một box `no_helmet` (188 / 1.795 ảnh test). Bản 12 lớp được chấm lại theo đúng cách này, ngưỡng cũng chọn lại trên val.
+
+| Model | Số lớp train | mAP@50 (2 lớp nón) | Accuracy | Precision | Recall | F1 | AUC-ROC | Log loss | Ảnh vi phạm: đúng / bỏ sót | Báo nhầm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| YOLO26s (#2) | 12 | 0,8996 | 0,9226 | 0,5848 | 0,8989 | 0,7086 | 0,9695 | 0,1603 | 169 / 19 | 120 |
+| **YOLO26s 2 lớp** | 2 | 0,8972 | 0,9164 | 0,5669 | 0,8564 | 0,6822 | 0,9555 | 0,1890 | 161 / 27 | 123 |
+| RF-DETR-S (#6) | 12 | 0,9134 | 0,9242 | 0,5884 | 0,9202 | 0,7178 | 0,9737 | 0,1707 | 173 / 15 | 121 |
+| **RF-DETR-S 2 lớp** | 2 | 0,9098 | 0,9220 | 0,5805 | 0,9202 | 0,7119 | 0,9801 | 0,1570 | 173 / 15 | 125 |
+
+- **mAP@50** (chỉ số chính, luật đặt trước): 2 lớp **ngang** 12 lớp ở cả hai model.
+- **Mức ảnh, YOLO26s:** bản 2 lớp **kém hơn một chút**, bỏ sót 27 ảnh vi phạm so với 19.
+- **Mức ảnh, RF-DETR-S:** hai bản ngang nhau, cùng bỏ sót 15 ảnh.
+- Khoảng tin cậy và cách hiểu: mục F.3. Script: `colab/cls_metrics_extra.py`.
 
 ⁶ **Nguồn thông số train:** #2–#5 và #7 lấy từ dòng `engine/trainer:` trong log Colab (`python colab/extract_settings.py`); #6 lấy từ `args` lưu trong checkpoint `colab/results/h2_rfdetr-s/h2_rfdetr-s_v1.1_s0_best.pth`. RF-DETR không có các tham số mosaic, mixup, close_mosaic, translate, lrf, cos_lr kiểu Ultralytics. #1: notebook E4 chỉ đặt epochs, imgsz, batch, seed, lr0; các giá trị ghi *(mặc định)* là mặc định của Ultralytics (giống log #2), không có log train PPE_04 để kiểm chứng.
 
@@ -136,14 +154,17 @@
 **Kết luận:**
 0. **Baseline #1 (PPE_04 của anh Đạt)** đạt mAP@50 0,794 trên test **v1**. Cùng kiến trúc và cách train, trên test **v1.1** (không trùng cảnh) chỉ còn 0,580 (anh Đạt) hoặc 0,591 (#2, Ultralytics). Phần chênh là do tập test v1 có rò rỉ, không phải do model. Vì vậy các so sánh dưới đây lấy **#2** (cùng cấu hình với baseline, nhưng đo trên v1.1) làm mốc.
 1. **Freeze không giúp.** Freeze 5 và 11 (#3, #4) xấp xỉ #2; với 1 seed, chênh lệch nhỏ như vậy không phân biệt được. Freeze 23 (#5) kém rõ ở mọi chỉ số: F1 −0,150, Accuracy −0,057, mAP@50 −0,152 so với #2.
-2. **RF-DETR-S (#6) chính xác nhất**, đứng đầu ở tất cả các chỉ số độ chính xác:
+2. **RF-DETR-S (#6) chính xác nhất**, đứng đầu ở mọi chỉ số trong #2–#7 (tính cả #8 thì chỉ thua Precision: 0,6690 so với 0,6713):
    - so với #2: mAP@50 +0,065, Accuracy +0,036, Precision +0,038, Recall +0,017, F1 +0,031, AUC-ROC +0,017; Log loss −0,053 (thấp hơn là tốt hơn);
    - đổi lại, chậm hơn khoảng 3,3 lần (52,6 ms so với 16,2 ms).
 3. **RT-DETR-L (#7)** chỉ ngang #2 về độ chính xác mà chậm hơn khoảng 2,8 lần.
+4. **Xử lý mất cân bằng (#8, #9) không có tác dụng rõ.** mAP@50 của #2, #8, #9 chỉ lệch nhau 0,006, CI đều chứa 0 (mục D.1). #8 có Accuracy cao hơn #2 (0,749 so với 0,721) nhưng AUC-ROC lại thấp hơn (0,831 so với 0,837), tức là chủ yếu khác ở điểm đặt ngưỡng (0,41 so với 0,35).
+5. **Chỉ train 2 lớp nón:** mAP@50 ngang bản 12 lớp. Ở mức ảnh, YOLO26s 2 lớp kém hơn một chút, RF-DETR-S thì ngang (bảng 2, mục F).
 
 **Nguồn số liệu (sinh lại được, không cần GPU):**
 - `colab/results/compare/compare.md` (mAP): `python colab/compare_with_t4.py --out colab/results/compare`
 - `colab/results/compare/pr_metrics.md` / `.json` (Accuracy, Precision, Recall, F1): `python colab/pr_metrics.py --data <PPE_Unified v1.1> --out colab/results/compare`
+- `colab/results/compare/cls_metrics_extra.json` (#8, #9 và bảng 2): `python colab/cls_metrics_extra.py --data <PPE_Unified v1.1> --out colab/results/compare`. Script chấm lại cả #2–#7 và dừng nếu lệch với `colab/results/compare/cls_metrics.json`; lần chạy 26/12 khớp hoàn toàn.
 - Kiểm tra trước khi tính: `colab/pr_check.py` chấm lại AP50 của cả 6 model từ file dự đoán, khớp `state.json`.
 
 ### ⭐ A. Thông số train THỰC TẾ của từng model
@@ -500,11 +521,23 @@ Class hiếm (AP@50, CI 95%; YOLO f0 / RF-DETR):
 | 2 lớp: RF-DETR-S − YOLO26s | **+0,013 [+0,001; +0,027]** | **+0,023 [+0,000; +0,047]** |
 | 12 lớp: RF-DETR-S − YOLO26s | **+0,014 [+0,005; +0,024]** | **+0,018 [+0,005; +0,032]** |
 
+**Mức ảnh: phát hiện ảnh có người không đội nón** (188 / 1.795 ảnh test; tính 26/12; ngưỡng chọn trên val; bootstrap 1.000 lần, giữ nguyên ngưỡng)
+
+| So sánh [CI 95%] | Accuracy | Recall | F1 | AUC-ROC |
+|---|---|---|---|---|
+| YOLO26s: 2 lớp − 12 lớp | −0,006 [−0,012; −0,001] | −0,043 [−0,082; −0,006] | −0,026 [−0,050; −0,005] | −0,014 [−0,025; −0,005] |
+| RF-DETR-S: 2 lớp − 12 lớp | −0,002 [−0,009; +0,004] | +0,000 [−0,034; +0,037] | −0,006 [−0,028; +0,016] | +0,006 [+0,003; +0,010] |
+| 2 lớp: RF-DETR-S − YOLO26s | +0,006 [−0,002; +0,013] | +0,064 [+0,024; +0,111] | +0,030 [+0,002; +0,056] | +0,025 [+0,014; +0,038] |
+
+- **YOLO26s 2 lớp kém bản 12 lớp một chút** ở Accuracy, Recall, F1 và AUC-ROC, CI không chứa 0. Cụ thể: bỏ sót 27 ảnh vi phạm thay vì 19.
+- **RF-DETR-S:** Accuracy, Recall, F1 không phân biệt được; AUC-ROC của bản 2 lớp cao hơn rất ít.
+- **Đây là chỉ số phụ, tính sau khi đã có kết quả AP50**, xem nhiều chỉ số cùng lúc và chỉ có 1 seed. Kết luận chính vẫn theo luật AP50 đặt trước (ngang nhau). Muốn chắc YOLO26s 2 lớp có kém thật không thì phải chạy thêm seed.
+
 **F.4 Kết luận**
 - **Bỏ 10 lớp thừa không làm model bắt nón tốt hơn**, đúng ở cả hai kiến trúc. Kết quả YOLO26s khớp với Hải (nhánh `haimodel`: 0,8999 → 0,9058, Δ +0,006, bộ chấm Ultralytics).
-- **Chọn 2 lớp** vì gọn và đúng nhu cầu nhà máy.
+- **Lý do để chọn 2 lớp là gọn và đúng nhu cầu nhà máy, không phải chính xác hơn.** Với YOLO26s, bản 12 lớp bắt được nhiều ảnh vi phạm hơn một chút (169 so với 161 trên 188).
 - **RF-DETR-S hơn YOLO26s một chút ở lớp nón** (khoảng +0,013), nhưng chậm hơn khoảng 2,6–3,3 lần.
-- **Thiết bị biên:** YOLO26s 2 lớp. **Có GPU và ưu tiên bắt `no_helmet`:** RF-DETR-S.
+- **Thiết bị biên:** YOLO26s; ưu tiên không bỏ sót thì giữ bản 12 lớp và chỉ dùng đầu ra nón, vì tốc độ hai bản như nhau. **Có GPU và ưu tiên bắt `no_helmet`:** RF-DETR-S (bản 2 lớp hay 12 lớp đều được).
 - **Hạn chế:** 1 seed (CI chỉ đo độ bất định của tập test); nhiều ảnh nghi thiếu nhãn nón (theo Hải: 520 / 1.795 ảnh test); chưa thử trên ảnh camera nhà máy.
 - **Không dùng số của run `smoke_*`** (AP 0,95–0,98): chỉ chạy 2 epoch trên 10% ảnh dễ để thử pipeline.
 
@@ -689,7 +722,7 @@ Precision, Recall, F1: IoU 0,5, ngưỡng confidence chọn theo F1 trên val. A
    - **Khoảng tin cậy bootstrap:** RF-DETR hơn YOLO26s và RT-DETR-L có ý nghĩa thống kê. f0 / f5 / f11 / RT-DETR-L so với nhau thì không phân biệt được.
    - **Xử lý mất cân bằng:** RFS và class-weighted loss không cải thiện đo được.
    - **Ensemble:** không đáng. Lỗi của các model trùng nhau, chi phí suy luận tăng gần 1,3 lần mà chỉ được +0,24 điểm.
-   - **Chỉ train 2 lớp nón (mục F):** ngang bản 12 lớp ở cả YOLO26s và RF-DETR-S. Chọn 2 lớp vì gọn.
+   - **Chỉ train 2 lớp nón (mục F):** AP50 ngang bản 12 lớp ở cả YOLO26s và RF-DETR-S; mức ảnh thì YOLO26s 2 lớp kém hơn một chút. Lý do chọn 2 lớp chỉ là gọn.
    - **Hướng tiếp theo:** ngưỡng theo class, chuẩn hoá nhãn goggles / no_gloves, độ phân giải cao hơn hoặc chia ảnh thành ô (tiling), dữ liệu camera nhà máy.
 5. **Hạn chế:**
    - Chỉ 1 seed mỗi cấu hình. Độ bất định do tập test đã đo bằng bootstrap; độ bất định do quá trình train (seed) thì chưa đo.
@@ -756,6 +789,7 @@ Precision, Recall, F1: IoU 0,5, ngưỡng confidence chọn theo F1 trên val. A
 | 25/12 ~02:00 | ✅ Xong `h3_yolo26s_2cls`: ngang bản 12 lớp (Δ −0,0024) |
 | 25/12 04:07 | ⚠️ `h3_rfdetr-s_2cls` mất VM sau epoch 5, tài khoản 1 hết GPU (HTTP 503) |
 | 25/12 23:02 | ✅ Xong `h3_rfdetr-s_2cls`: resume từ epoch 5 trên tài khoản 2, dừng sớm; ngang bản 12 lớp (Δ −0,0036) |
+| 26/12 | Tính Accuracy / Precision / Recall / F1 / AUC-ROC / Log loss cho 2 ablation và 2 run 2 lớp, đưa vào bảng chính. Phát hiện YOLO26s 2 lớp bỏ sót nhiều ảnh vi phạm hơn bản 12 lớp (27 so với 19) |
 
 ## 5. Phương án Kaggle (ĐÃ BỎ, giữ để tham khảo)
 

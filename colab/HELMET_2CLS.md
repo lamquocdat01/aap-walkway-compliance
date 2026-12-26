@@ -93,11 +93,32 @@ AP50 trên test, pycocotools:
 
 CI này chỉ đo độ bất định của tập test, không đo độ bất định do seed.
 
+### Mức ảnh: phát hiện ảnh có người không đội nón
+
+(188 / 1.795 ảnh test; tính 26/12; ngưỡng chọn trên val; bootstrap 1.000 lần, giữ nguyên ngưỡng)
+
+| So sánh [CI 95%] | Accuracy | Recall | F1 | AUC-ROC |
+|---|---|---|---|---|
+| YOLO26s: 2 lớp − 12 lớp | −0,006 [−0,012; −0,001] | −0,043 [−0,082; −0,006] | −0,026 [−0,050; −0,005] | −0,014 [−0,025; −0,005] |
+| RF-DETR-S: 2 lớp − 12 lớp | −0,002 [−0,009; +0,004] | +0,000 [−0,034; +0,037] | −0,006 [−0,028; +0,016] | +0,006 [+0,003; +0,010] |
+| 2 lớp: RF-DETR-S − YOLO26s | +0,006 [−0,002; +0,013] | +0,064 [+0,024; +0,111] | +0,030 [+0,002; +0,056] | +0,025 [+0,014; +0,038] |
+
+- **YOLO26s 2 lớp kém bản 12 lớp một chút** ở Accuracy, Recall, F1 và AUC-ROC, CI không chứa 0. Cụ thể: bỏ sót 27 ảnh vi phạm thay vì 19.
+- **RF-DETR-S:** Accuracy, Recall, F1 không phân biệt được; AUC-ROC của bản 2 lớp cao hơn rất ít.
+- **Đây là chỉ số phụ, tính sau khi đã có kết quả AP50**, xem nhiều chỉ số cùng lúc và chỉ có 1 seed. Kết luận chính vẫn theo luật AP50 đặt trước (ngang nhau). Muốn chắc YOLO26s 2 lớp có kém thật không thì phải chạy thêm seed.
+
+| Model | Số lớp train | mAP@50 (2 lớp nón) | Accuracy | Precision | Recall | F1 | AUC-ROC | Log loss | Ảnh vi phạm: đúng / bỏ sót | Báo nhầm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| YOLO26s (#2) | 12 | 0,8996 | 0,9226 | 0,5848 | 0,8989 | 0,7086 | 0,9695 | 0,1603 | 169 / 19 | 120 |
+| **YOLO26s 2 lớp** | 2 | 0,8972 | 0,9164 | 0,5669 | 0,8564 | 0,6822 | 0,9555 | 0,1890 | 161 / 27 | 123 |
+| RF-DETR-S (#6) | 12 | 0,9134 | 0,9242 | 0,5884 | 0,9202 | 0,7178 | 0,9737 | 0,1707 | 173 / 15 | 121 |
+| **RF-DETR-S 2 lớp** | 2 | 0,9098 | 0,9220 | 0,5805 | 0,9202 | 0,7119 | 0,9801 | 0,1570 | 173 / 15 | 125 |
+
 ### Kết luận chung
 
-- **Bỏ 10 lớp thừa không làm model bắt nón tốt hơn**, đúng ở cả hai kiến trúc. Chọn 2 lớp vì gọn và đúng nhu cầu.
+- **Bỏ 10 lớp thừa không làm model bắt nón tốt hơn**, đúng ở cả hai kiến trúc. Lý do chọn 2 lớp là gọn và đúng nhu cầu, không phải chính xác hơn.
 - **RF-DETR-S hơn YOLO26s một chút ở lớp nón** (khoảng +0,013; bản 2 lớp chỉ vừa qua mức có ý nghĩa), nhưng chậm hơn khoảng 2,6–3,3 lần.
-- **Trên thiết bị biên:** YOLO26s 2 lớp. **Có GPU và ưu tiên bắt `no_helmet`:** RF-DETR-S.
+- **Trên thiết bị biên:** YOLO26s; ưu tiên không bỏ sót thì giữ bản 12 lớp và chỉ dùng đầu ra nón (tốc độ như nhau). **Có GPU và ưu tiên bắt `no_helmet`:** RF-DETR-S.
 
 ### Ghi chú
 
