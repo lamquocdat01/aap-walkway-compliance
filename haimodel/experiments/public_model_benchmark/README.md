@@ -4,6 +4,15 @@ Người làm: Bùi Thịnh. Ngày chạy: 15/12/2026. Dataset PPE-Unified v1.1,
 
 Câu hỏi: model PPE công khai trên Roboflow Universe có dùng được thẳng trên ảnh của nhóm không, so với model nhóm tự train?
 
+## Tóm tắt dễ hiểu
+
+- **Làm gì:** lấy 3 model phát hiện đồ bảo hộ có sẵn trên Roboflow (người khác train, mình **không train lại**), cho thi trên 1.795 ảnh test của nhóm, rồi so điểm với model nhóm tự train (RF-DETR).
+- **Điểm mAP50** nằm từ 0 đến 1, càng cao càng tốt. Model vẽ khung quanh vật (ví dụ cái nón); khung trùng khung người gán nhãn khoảng một nửa trở lên thì tính là đúng.
+- **Kết quả:** cả 3 model công khai kém model nhóm 2 đến 3,5 lần. Riêng lớp nón (`helmet`), model nhóm đạt 0,915, model công khai chỉ 0,35 đến 0,51. Lớp `no_helmet` (không đội nón), lớp nhà máy cần để phát hiện vi phạm, model công khai gần như không bắt được (0,009 và 0,247).
+- **Vì sao điểm trên trang Roboflow cao (74 đến 85%) mà ở đây thấp:** họ đo trên ảnh cùng nguồn với ảnh họ train; ảnh của nhóm đến từ nguồn khác nên model không tổng quát được. Đây là suy đoán hợp lý, chưa kiểm chứng riêng.
+- **Có công bằng không:** hai bên chấm bằng cùng một đoạn code, chỉ so trên những lớp cả hai có, và có chấm thêm một lượt đã bỏ các ảnh test gần trùng với ảnh train của họ (điểm của họ còn thấp hơn, nên không phải do ảnh lệch).
+- **Kết luận:** không nên dùng thẳng model công khai cho nhà máy; việc gộp 3 bộ dữ liệu và train model riêng là có cơ sở.
+
 ## 1. Cách làm
 
 - Ba model công khai, **không train lại, không finetune**, chạy nguyên xi qua thư viện `inference` với confidence 0,001:
