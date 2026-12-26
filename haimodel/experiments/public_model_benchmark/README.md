@@ -28,7 +28,7 @@ Train các loại model khác nhau trên **cùng ảnh, cùng đề thi** (1.795
 Hiểu đơn giản: **4 loại model cho điểm gần như bằng nhau**, chỉ RF-DETR nhỉnh hơn khoảng 0,036 và mới chạy 1 lần nên chưa chắc. Bài học: đổi loại model không giải quyết được vấn đề; cái quyết định là dữ liệu.
 
 ### Hướng B: lấy model có sẵn (phần chính của PR này)
-1. **Chọn model.** Chọn 3 model PPE công khai (dhnoi, 42krk, dtt2i), đều dùng được thương mại (giấy phép CC BY 4.0).
+1. **Chọn model.** Chọn 3 model PPE công khai (dhnoi, 42krk, dtt2i) (bộ dữ liệu của họ theo giấy phép CC BY 4.0).
 2. **Không dạy lại.** Giống như thuê một thợ đã học nghề ở nơi khác về làm thử ngay, không huấn luyện thêm.
 3. **Cho thi cùng một đề.** 1.795 ảnh test của nhóm, mà model chưa từng thấy.
 4. **Chấm cùng một thước.** Dùng một đoạn code chấm cho cả model công khai lẫn model nhóm, để không bên nào được "chấm dễ" hơn. Mình tự kiểm tra thước chấm này: chấm model nhóm ra 0,615, khớp 0,616 của công cụ chính thức.
