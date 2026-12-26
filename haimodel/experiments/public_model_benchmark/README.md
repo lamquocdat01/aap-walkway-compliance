@@ -13,6 +13,41 @@ Câu hỏi: model PPE công khai trên Roboflow Universe có dùng được th�
 - **Có công bằng không:** hai bên chấm bằng cùng một đoạn code, chỉ so trên những lớp cả hai có, và có chấm thêm một lượt đã bỏ các ảnh test gần trùng với ảnh train của họ (điểm của họ còn thấp hơn, nên không phải do ảnh lệch).
 - **Kết luận:** không nên dùng thẳng model công khai cho nhà máy; việc gộp 3 bộ dữ liệu và train model riêng là có cơ sở.
 
+## Giải thích chi tiết, từng bước
+
+### Bối cảnh: lead muốn biết điều gì?
+Nhóm đã gộp 3 bộ ảnh trên Roboflow thành một bộ chung (PPE-Unified, 17.951 ảnh, 12 loại đồ bảo hộ) rồi train model riêng. Câu hỏi của lead: *model nhóm tự train có thật sự tốt không, hay các model có sẵn trên mạng còn tốt hơn?* Để trả lời phải so sánh với "thị trường", theo hai hướng:
+
+| Hướng | Làm gì | Trả lời câu hỏi nào |
+|---|---|---|
+| **A: đổi loại model, dạy trên ảnh của nhóm** | Thử YOLO11s và RF-DETR Small, so với YOLO26s và RT-DETR-L có sẵn | Nếu đổi sang loại model khác thì có tốt hơn không? |
+| **B: lấy model người khác, không dạy lại** | Lấy 3 model công khai trên Roboflow, cho thi trên ảnh của nhóm | Dùng thẳng đồ có sẵn thì có đủ tốt không? |
+
+### Hướng A: đổi loại model (kết quả ngắn)
+Train các loại model khác nhau trên **cùng ảnh, cùng đề thi** (1.795 ảnh test). Điểm mAP50 lần lượt: YOLO26s 0,580; RT-DETR-L 0,580; YOLO11s 0,578; RF-DETR Small 0,616.
+Hiểu đơn giản: **4 loại model cho điểm gần như bằng nhau**, chỉ RF-DETR nhỉnh hơn khoảng 0,036 và mới chạy 1 lần nên chưa chắc. Bài học: đổi loại model không giải quyết được vấn đề; cái quyết định là dữ liệu.
+
+### Hướng B: lấy model có sẵn (phần chính của PR này)
+1. **Chọn model.** Chọn 3 model PPE công khai (dhnoi, 42krk, dtt2i), đều dùng được thương mại (giấy phép CC BY 4.0).
+2. **Không dạy lại.** Giống như thuê một thợ đã học nghề ở nơi khác về làm thử ngay, không huấn luyện thêm.
+3. **Cho thi cùng một đề.** 1.795 ảnh test của nhóm, mà model chưa từng thấy.
+4. **Chấm cùng một thước.** Dùng một đoạn code chấm cho cả model công khai lẫn model nhóm, để không bên nào được "chấm dễ" hơn. Mình tự kiểm tra thước chấm này: chấm model nhóm ra 0,615, khớp 0,616 của công cụ chính thức.
+5. **Chỉ so những lớp cả hai cùng có.** Ví dụ model 42krk chỉ có 4 lớp (nón, áo, găng, giày) nên chỉ so 3 lớp, bỏ giày vì "giày" của họ không phải ủng bảo hộ.
+6. **Kiểm tra có bị "thiên vị" không.** Có thể ảnh test của nhóm giống ảnh họ đã dùng để train, khiến họ được lợi. Mình tải ảnh train của họ về, tìm các ảnh test gần giống, rồi chấm thêm một lượt đã bỏ các ảnh đó. Kết quả: điểm của họ **còn thấp hơn**, nghĩa là điểm thấp không phải do thiếu công bằng.
+
+### Cách đọc bảng kết quả
+- Mỗi con số là **mAP50**, từ 0 đến 1. Ví dụ 0,915 nghĩa là model tìm đúng cái nón ở khoảng 91 trên 100 lần. 0,35 nghĩa là chỉ khoảng 35 trên 100 lần.
+- Cột "RF-DETR nhóm" luôn cao hơn cột "Model công khai" trên cùng một dòng, tức là model nhóm thắng ở mọi so sánh.
+- **Đừng so điểm giữa các model công khai với nhau**, vì mỗi model được tính trên số lớp khác nhau (3, 6, 8 lớp). Chỉ so từng model với RF-DETR trên cùng bộ lớp.
+
+### Vì sao quan trọng với nhà máy
+Nhà máy cần phát hiện người **không đội nón** (lớp `no_helmet`). Model công khai gần như không làm được việc này trên ảnh của nhóm (0,009 với dhnoi, 0,247 với dtt2i; 42krk không có lớp này), còn model nhóm đạt 0,913. Nếu dùng thẳng đồ có sẵn thì hệ thống sẽ bỏ sót hầu hết người không đội nón.
+
+### Những gì chưa chắc (nói thẳng)
+- Mỗi model chỉ chạy 1 lần, RF-DETR của nhóm chỉ 1 seed (seed 0), nên con số có thể dao động chút.
+- Lý do điểm trên trang Roboflow cao (74 đến 85%) mà ở đây thấp mới là suy đoán hợp lý (họ đo trên ảnh cùng nguồn với ảnh họ train), chưa kiểm chứng riêng.
+- Chưa thử trên ảnh camera nhà máy thật.
+
 ## 1. Cách làm
 
 - Ba model công khai, **không train lại, không finetune**, chạy nguyên xi qua thư viện `inference` với confidence 0,001:
