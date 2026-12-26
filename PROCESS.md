@@ -1,12 +1,16 @@
-# PROGRESS: Thực nghiệm so sánh model PPE (spec tiến trình)
+# PROCESS: Toàn bộ thực nghiệm model PPE (tiến trình và kết quả)
 
 > File này là **nguồn duy nhất** để biết thực nghiệm đang tới đâu. Cập nhật mỗi khi có mốc mới.
-> Chi tiết kỹ thuật: `EXPERIMENT_PLAN.md` · dataset: `DATASET_REPORT.md` · cách chạy: `README.md`.
+> Chi tiết kỹ thuật: `colab/EXPERIMENT_PLAN.md` · dataset: `colab/DATASET_REPORT.md` · cách chạy: `colab/README.md`.
+> Hướng 2 lớp: `colab/HELMET_2CLS.md`. Mọi đường dẫn trong file này tính từ thư mục gốc của repo.
 > Giờ ghi theo **giờ Việt Nam (UTC+7)**.
 
-**Cập nhật lần cuối:** 21/12/2026 03:30 · **TRẠNG THÁI: ✅ HOÀN TẤT.** Đã xong 6/6 run chính, 2 run ablation, kiểm tra rò rỉ, kiểm toán dữ liệu (việc 1–9) và phân tích False Negative / Ensemble. Không còn job nào chạy.
+**Cập nhật lần cuối:** 26/12/2026 · **TRẠNG THÁI: ✅ HOÀN TẤT.** Đã xong 6/6 run chính (12 lớp), 2 run ablation, 2 run hướng 2 lớp, kiểm tra rò rỉ, kiểm toán dữ liệu và phân tích False Negative / Ensemble. Không còn job nào chạy.
 
-**Tóm tắt các mốc mới (20–21/12):**
+**Mục lục:** Bảng chốt · A. Thông số train · B. Dữ liệu và mất cân bằng lớp · C. Chống rò rỉ · D. Kiểm toán dữ liệu và ablation · E. False Negative / Ensemble · **F. Hướng 2 lớp helmet / no_helmet** · 1–3. Mục tiêu, trạng thái, kết quả chi tiết · 4. Nhật ký · 5. Kaggle (đã bỏ) · 6. Lệnh
+
+**Tóm tắt các mốc mới (20–25/12):**
+- **Mục F. Hướng 2 lớp (25/12):** chỉ train `helmet` / `no_helmet` cho kết quả **ngang** bản 12 lớp ở cả YOLO26s (−0,002) và RF-DETR-S (−0,004). Chọn 2 lớp vì gọn, không phải vì chính xác hơn.
 - **Mục C. Chống rò rỉ test:** split v1.1 sạch trên pixel, chỉ 1 cặp gần trùng trong 1.795 ảnh test.
 - **Mục D. Kiểm toán dữ liệu:**
   - Bảng chính được chấm lại độc lập từ nhãn gốc: khớp pycocotools.
@@ -39,7 +43,7 @@
 | 6 | **RF-DETR-S** | **Transformer-based, họ DETR; backbone DINOv2** (ViT-S windowed, patch 16, đặc trưng P4); decoder 3 lớp, 300 query; **end-to-end object detection** (ghép cặp Hungarian, không NMS) | như #2 | như #2 | epochs 30 tối đa (patience 10), dừng sớm ở 18, tốt nhất epoch 7<br>batch 8 × grad_accum 2 = 16 · imgsz 640<br>optimizer AdamW; lr0 1e-4 (lr_encoder 1,5e-4, ViT layer decay 0,8)<br>lrf: không có (lr_scheduler `step`) · weight_decay 0,0001 · warmup_epochs 0<br>cos_lr: không (scheduler `step`)<br>mosaic: không có · mixup: không có · close_mosaic: không áp dụng<br>scale: multi-scale theo batch + scale_jitter + expanded_scales · translate: không có tham số riêng · fliplr: theo augmentation mặc định rfdetr 1.13.2 (`aug_config=None`)<br>seed 0<br>EMA 0,993; train 100% | RFS như #2; loss mặc định RF-DETR, không class weight | 0,6315 | **0,7577** | **0,6690** | **0,8610** | **0,7530** | **0,8536** | **0,4710** |
 | 7 | RT-DETR-L | **Transformer-based, họ DETR** (RT-DETR): backbone CNN HGNetv2 + hybrid encoder + transformer decoder; **end-to-end object detection** (không NMS) | như #2 | như #2 | epochs 30 tối đa (patience 10), dừng sớm ở 24, tốt nhất epoch 14<br>batch 8 · imgsz 640<br>optimizer AdamW; lr0 0,0001<br>lrf 0,01 · weight_decay 0,0005 · warmup_epochs 3<br>cos_lr False<br>mosaic 1,0 · mixup 0,0 · scale 0,5 · translate 0,1 · fliplr 0,5 · close_mosaic 10<br>seed 0<br>train 100% | như #2 | 0,5734 | 0,7287 | 0,6560 | 0,7727 | 0,7096 | 0,8296 | 0,5467 |
 
-⁶ **Nguồn thông số train:** #2–#5 và #7 lấy từ dòng `engine/trainer:` trong log Colab (`python colab/extract_settings.py`); #6 lấy từ `args` lưu trong checkpoint `results/h2_rfdetr-s/h2_rfdetr-s_v1.1_s0_best.pth`. RF-DETR không có các tham số mosaic, mixup, close_mosaic, translate, lrf, cos_lr kiểu Ultralytics. #1: notebook E4 chỉ đặt epochs, imgsz, batch, seed, lr0; các giá trị ghi *(mặc định)* là mặc định của Ultralytics (giống log #2), không có log train PPE_04 để kiểm chứng.
+⁶ **Nguồn thông số train:** #2–#5 và #7 lấy từ dòng `engine/trainer:` trong log Colab (`python colab/extract_settings.py`); #6 lấy từ `args` lưu trong checkpoint `colab/results/h2_rfdetr-s/h2_rfdetr-s_v1.1_s0_best.pth`. RF-DETR không có các tham số mosaic, mixup, close_mosaic, translate, lrf, cos_lr kiểu Ultralytics. #1: notebook E4 chỉ đặt epochs, imgsz, batch, seed, lr0; các giá trị ghi *(mặc định)* là mặc định của Ultralytics (giống log #2), không có log train PPE_04 để kiểm chứng.
 
 ⁵ **mAP@50:**
 - **#1:** Ultralytics `model.val`, tính trên test **v1** (`ppe04_vs_ppe01_eval.json`: 0,7944; slide 20 ghi 0,794).
@@ -78,7 +82,7 @@
 - Khoảng chênh 0,794 → 0,58 là do **cách chia dữ liệu**, không phải do model. Chính slide 23 của anh Đạt ghi "rò rỉ thổi điểm thêm 6,4 đến 10,1 điểm".
 - Trên cùng v1.1 test, RF-DETR-S (#6) là model tốt nhất.
 
-**Cách tính 6 chỉ số** (`python colab/cls_metrics.py`, kết quả trong `results/compare/cls_metrics.json`). Bài toán là phân loại từng ảnh test: ảnh có người **vi phạm PPE** hay không (có ít nhất một box `no_*`).
+**Cách tính 6 chỉ số** (`python colab/cls_metrics.py`, kết quả trong `colab/results/compare/cls_metrics.json`). Bài toán là phân loại từng ảnh test: ảnh có người **vi phạm PPE** hay không (có ít nhất một box `no_*`).
 - Tập test có 1.795 ảnh: 770 ảnh vi phạm, 1.025 ảnh không vi phạm.
 - **Xác suất vi phạm** của một ảnh = confidence cao nhất trong các box `no_*` mà model dự đoán (bằng 0 nếu model không đoán box `no_*` nào).
 - **Accuracy, Precision, Recall, F1:** ảnh được coi là vi phạm khi xác suất ≥ ngưỡng của model. Ngưỡng chọn trên **val**, không chỉnh trên test.
@@ -138,13 +142,13 @@
 3. **RT-DETR-L (#7)** chỉ ngang #2 về độ chính xác mà chậm hơn khoảng 2,8 lần.
 
 **Nguồn số liệu (sinh lại được, không cần GPU):**
-- `results/compare/compare.md` (mAP): `python colab/compare_with_t4.py --out colab/results/compare`
-- `results/compare/pr_metrics.md` / `.json` (Accuracy, Precision, Recall, F1): `python colab/pr_metrics.py --data <PPE_Unified v1.1> --out colab/results/compare`
-- Kiểm tra trước khi tính: `pr_check.py` chấm lại AP50 của cả 6 model từ file dự đoán, khớp `state.json`.
+- `colab/results/compare/compare.md` (mAP): `python colab/compare_with_t4.py --out colab/results/compare`
+- `colab/results/compare/pr_metrics.md` / `.json` (Accuracy, Precision, Recall, F1): `python colab/pr_metrics.py --data <PPE_Unified v1.1> --out colab/results/compare`
+- Kiểm tra trước khi tính: `colab/pr_check.py` chấm lại AP50 của cả 6 model từ file dự đoán, khớp `state.json`.
 
 ### ⭐ A. Thông số train THỰC TẾ của từng model
 
-Mọi giá trị dưới đây lấy từ **log train thật** (`results/<tag>.log`: dòng `engine/trainer:` của Ultralytics, dòng `optimizer:`, log RF-DETR), không lấy từ cấu hình mặc định. Script trích: `python colab/extract_settings.py`.
+Mọi giá trị dưới đây lấy từ **log train thật** (`colab/results/<tag>.log`: dòng `engine/trainer:` của Ultralytics, dòng `optimizer:`, log RF-DETR), không lấy từ cấu hình mặc định. Script trích: `python colab/extract_settings.py`.
 
 | Thông số | YOLO26s f0 | YOLO26s f5 | YOLO26s f11 | YOLO26s f23 | RF-DETR-S | RT-DETR-L |
 |---|---|---|---|---|---|---|
@@ -220,10 +224,20 @@ Mọi giá trị dưới đây lấy từ **log train thật** (`results/<tag>.l
 | no_mask | 927 | 1.854 | ×2,00 | 132 |
 | **Tổng** | **35.735** | **42.555** | ×1,19 | **5.216** |
 
-- **Số ảnh chứa lớp hiếm.** Lớp hiếm ở đây là 5 lớp có r_c ≥ 1,5, tức là lớp được RFS nhân bản: no_vest, boots, no_boots, mask, no_mask. Có **1.895 / 12.566 ảnh train (15,1%)** chứa ít nhất 1 lớp hiếm. Ảnh có no_boots được thêm 3 bản sao, các ảnh lớp hiếm khác được thêm 1 bản, nên 1.895 + 2 × 14 = 1.923 bản sao, khớp log. Số ảnh từng lớp (cột `img` → `img_rfs` trong `results/compare/rfs_effect.json`): no_vest 419 → 840, boots 359 → 718, no_boots 14 → 56, mask 338 → 676, no_mask 809 → 1.618. vest (r_c 1,26) và gloves (r_c 1,07) có tần suất ảnh < 15% nhưng r < 1,5 nên không được nhân bản.
+- **Số ảnh chứa lớp hiếm.** Lớp hiếm ở đây là 5 lớp có r_c ≥ 1,5, tức là lớp được RFS nhân bản: no_vest, boots, no_boots, mask, no_mask. Có **1.895 / 12.566 ảnh train (15,1%)** chứa ít nhất 1 lớp hiếm. Ảnh có no_boots được thêm 3 bản sao, các ảnh lớp hiếm khác được thêm 1 bản, nên 1.895 + 2 × 14 = 1.923 bản sao, khớp log. Số ảnh từng lớp (cột `img` → `img_rfs` trong `colab/results/compare/rfs_effect.json`): no_vest 419 → 840, boots 359 → 718, no_boots 14 → 56, mask 338 → 676, no_mask 809 → 1.618. vest (r_c 1,26) và gloves (r_c 1,07) có tần suất ảnh < 15% nhưng r < 1,5 nên không được nhân bản.
 - Tỉ lệ lớp nhiều nhất / ít nhất giảm từ **425 : 1 xuống 118 : 1**, nhưng vẫn rất lệch.
 - `no_boots` chỉ có 26 box gốc (14 ảnh). Nhân 4 lần vẫn quá ít, nên **mọi model đều có AP ≈ 0** ở lớp này.
 - `goggles` và `no_gloves` không được RFS nhân nhiều (×1,06–1,18) vì đã có tần suất ảnh ≥ 15%. Tuy vậy recall của chúng vẫn thấp, tức là vấn đề nằm ở độ khó của lớp hoặc ở nhãn, không phải ở số lượng.
+
+**Tỉ lệ nguồn ảnh trong từng split** (chi tiết: `colab/DATASET_REPORT.md`):
+
+| Nguồn | Train | Val | Test |
+|---|---|---|---|
+| A (công trường, mũ bảo hộ) | 21,6% | 31,2% | 19,1% |
+| B (ảnh khó, vest/boots) | 13,2% | 18,7% | 18,9% |
+| C (nhà máy, cận cảnh) | 65,2% | 50,1% | 62,1% |
+
+Tỉ lệ lệch vì split chia theo nhóm ảnh gần trùng (nhóm lớn nhất 1.910 ảnh phải đi nguyên khối). Mọi model dùng chung một tập test nên so sánh vẫn công bằng.
 
 ### ⭐ C. Xử lý dữ liệu: ảnh trùng và chống rò rỉ test (✅ ĐÃ CHỐT 20/12/2026, áp dụng cho #2–#7)
 
@@ -236,7 +250,7 @@ Mọi giá trị dưới đây lấy từ **log train thật** (`results/<tag>.l
 | 3 | Bỏ split cũ v1 | Mình | Mọi kết quả chính (#2–#7) dùng v1.1. v1 / v1fix chỉ dùng để đối chứng | Notebook tự kiểm tra số ảnh/box từng split (cell CHECK): test v1.1 = 1.795 / 5.216 |
 | 4 | Cân bằng lớp **sau khi** đã chia | Mình (pipeline T4) | RFS chỉ nhân bản ảnh **train**; val/test copy nguyên, không augment | `yolo2coco.split_files` báo lỗi nếu thấy bản `_rfs` ngoài train |
 | 5 | Chọn model không nhìn test | Mình | Early stopping, `best.pt`, ngưỡng confidence: chọn trên **val**. Test chạy **đúng 1 lần** sau khi đã chốt checkpoint | Code train chỉ đọc train và val |
-| 6 | **Kiểm tra độc lập trên pixel** | Mình (Colab T4, 20/12 23:20) | So **toàn bộ** 1.795 ảnh test với 16.156 ảnh train + val (khoảng 29 triệu cặp) bằng MD5, pHash (cả ảnh gốc lẫn ảnh lật) và DINOv2-small (cosine). Đối chứng bằng split v1, vốn đã biết là rò rỉ. Xem bằng mắt các cặp gần nhất | `make_leak_check_notebook.py`, `leak_check_run.sh` → `results/leak_check/` |
+| 6 | **Kiểm tra độc lập trên pixel** | Mình (Colab T4, 20/12 23:20) | So **toàn bộ** 1.795 ảnh test với 16.156 ảnh train + val (khoảng 29 triệu cặp) bằng MD5, pHash (cả ảnh gốc lẫn ảnh lật) và DINOv2-small (cosine). Đối chứng bằng split v1, vốn đã biết là rò rỉ. Xem bằng mắt các cặp gần nhất | `colab/make_leak_check_notebook.py`, `colab/leak_check_run.sh` → `colab/results/leak_check/` |
 
 **C.2 Kết quả kiểm tra pixel (bước 6):**
 
@@ -264,8 +278,8 @@ Mọi giá trị dưới đây lấy từ **log train thật** (`results/<tag>.l
 ### ⭐ D. Kiểm toán dữ liệu và độ tin cậy kết quả (việc 1–9, 20–21/12/2026)
 
 Cách chạy:
-- **Dữ liệu:** nhãn, manifest và kích thước ảnh của v1.1 lấy về bằng job Colab `make_data_audit_notebook.py`.
-- **Phân tích:** chạy trên máy bằng `python colab/data_audit.py`, kết quả ở `results/data_audit/audit.json`.
+- **Dữ liệu:** nhãn, manifest và kích thước ảnh của v1.1 lấy về bằng job Colab `colab/make_data_audit_notebook.py`.
+- **Phân tích:** chạy trên máy bằng `python colab/data_audit.py`, kết quả ở `colab/results/data_audit/audit.json`.
 - **Kiểm chứng:** mAP@50 tự tính **khớp đúng pycocotools ở cả 6 model** (0,5665 / 0,5638 / 0,5551 / 0,4145 / 0,6315 / 0,5734). Đây cũng là bước chấm lại độc lập bảng chính từ nhãn gốc.
 
 **D.1 (việc 1, 2) Ablation xử lý mất cân bằng:** ✅ xong 21/12 02:46 (giờ VN).
@@ -332,7 +346,7 @@ Class hiếm (AP@50, CI 95%; YOLO f0 / RF-DETR):
 - **Nguồn A dễ, nguồn B khó nhất.** Ở nguồn B: gloves 0,08–0,24, no_gloves ≈ 0,00–0,05.
 - **goggles ở nguồn C:** YOLO f0 chỉ đạt **0,025**, RF-DETR đạt 0,542. Đây là chỗ hai model khác nhau nhiều nhất.
 
-**D.4 (việc 5) Rà nhãn bằng mắt** (`results/data_audit/label_audit.html`, 48 crop ngẫu nhiên mỗi class):
+**D.4 (việc 5) Rà nhãn bằng mắt** (`colab/results/data_audit/label_audit.html`, 48 crop ngẫu nhiên mỗi class):
 - **goggles:**
   - **Định nghĩa không nhất quán giữa các nguồn.** Nguồn B gán `goggles` cho cả **kính râm và kính cận thường**.
   - **Ảnh khó.** Nguồn C (CCTV `c_kp*`) có nhiều mặt người rất tối và mờ, khó thấy có kính hay không.
@@ -378,7 +392,7 @@ Class hiếm (AP@50, CI 95%; YOLO f0 / RF-DETR):
 **Câu hỏi:** nếu hai model bỏ sót những đối tượng khác nhau thì có cơ sở xây Ensemble; nếu bỏ sót gần như cùng đối tượng thì cần đổi hướng.
 
 **Cách làm:**
-- Script `python colab/fn_overlap.py` → `results/data_audit/fn_overlap.json`.
+- Script `python colab/fn_overlap.py` → `colab/results/data_audit/fn_overlap.json`.
 - Tập test v1.1: 5.216 box.
 - Mỗi model dùng ngưỡng confidence riêng, chọn theo F1 trên **val** (YOLO f0 0,35 · RF-DETR 0,48 · RT-DETR 0,60).
 - Một box tính là được phát hiện khi có box dự đoán cùng class, IoU ≥ 0,5.
@@ -437,16 +451,62 @@ Class hiếm (AP@50, CI 95%; YOLO f0 / RF-DETR):
   - F1 không đổi (0,7408 so với 0,7411).
   - Recall tăng **+3,2 điểm** (0,734 → 0,766), đổi lại precision giảm (0,749 → 0,717).
   - Recall goggles tăng 0,024 → 0,262.
-  - File kết quả: `results/data_audit/perclass_threshold.json` (`perclass_threshold.py`); WBF `max`: `wbf_conf_types.py`.
+  - File kết quả: `colab/results/data_audit/perclass_threshold.json` (`colab/perclass_threshold.py`); WBF `max`: `colab/wbf_conf_types.py`.
 
 **E.4 Kết luận: không xây Ensemble, đổi hướng nghiên cứu.**
 - Các model bỏ sót **gần như cùng những đối tượng**. Đó là đối tượng khó do dữ liệu (định nghĩa nhãn goggles / no_gloves không nhất quán, vật nhỏ dưới 32 px), không phải do kiến trúc.
-- Ensemble tốn gấp đôi chi phí suy luận mà chỉ được +0,24 điểm. Thêm model cùng loại sẽ không giải quyết được.
+- Ensemble tăng latency gần 1,3 lần mà chỉ được +0,24 điểm. Thêm model cùng loại sẽ không giải quyết được.
 - **Hướng đề xuất, theo thứ tự chi phí:**
   1. **Ngưỡng theo class / theo mục tiêu vận hành:** không cần train lại. Với bài toán giám sát an toàn, nên ưu tiên recall của class vi phạm (`no_*`).
   2. **Chuẩn hoá nhãn goggles / no_gloves:** định nghĩa thống nhất, gán lại kính râm và kính cận thường, vẽ box no_gloves quanh bàn tay.
   3. **Độ phân giải cao hơn hoặc chia ảnh thành ô (tiling)** cho goggles, no_goggles, no_mask (19–43% box < 32 px).
   4. **Dữ liệu camera nhà máy thật** (mục D.8).
+
+### ⭐ F. Hướng 2 lớp: chỉ train helmet / no_helmet (24–25/12/2026)
+
+**Câu hỏi:** nhà máy chỉ cần nón, vậy bỏ 10 lớp thừa có làm model bắt nón tốt hơn không?
+
+**F.1 Thiết lập**
+- **Chỉ nhãn thay đổi.** Ảnh train (12.566 + 1.923 bản sao RFS), siêu tham số, seed 0, thư viện và bộ chấm giữ nguyên như bản 12 lớp. Box của 10 lớp kia bị bỏ, ảnh vẫn giữ làm nền.
+- **Test:** 2.802 box nón (1.974 helmet, 828 no_helmet) trong 901 / 1.795 ảnh.
+- **Chỉ so AP của đúng 2 lớp nón.** mAP nhảy từ khoảng 0,57 lên 0,90 khi bỏ lớp là do phép trung bình không còn các lớp khó, **không phải model tốt lên**.
+- **Luật đặt trước khi có kết quả** (Δ = 2 lớp − 12 lớp, trung bình cặp nón): ≥ +0,02 thì 2 lớp tốt hơn; trong ±0,01 thì ngang nhau; ≤ −0,02 thì 12 lớp tốt hơn; còn lại cần thêm seed.
+
+**F.2 Kết quả** (AP50 test, pycocotools, 1 seed)
+
+| Run | Số lớp | helmet | no_helmet | Trung bình cặp | Δ | Kết luận |
+|---|---|---|---|---|---|---|
+| `h1_yolo26s_f0` | 12 | 0,9036 | 0,8956 | 0,8996 | | |
+| `h3_yolo26s_2cls` | 2 | 0,9096 | 0,8848 | 0,8972 | **−0,0024** | ngang nhau |
+| `h2_rfdetr-s` | 12 | 0,9130 | 0,9138 | **0,9134** | | |
+| `h3_rfdetr-s_2cls` | 2 | 0,9120 | 0,9076 | 0,9098 | **−0,0036** | ngang nhau |
+| `h2_rtdetr-l` (tham khảo) | 12 | 0,9001 | 0,8820 | 0,8911 | | không chạy bản 2 lớp |
+
+| Thông tin run 2 lớp | YOLO26s | RF-DETR-S |
+|---|---|---|
+| Epoch | 30/30, tốt nhất epoch 30 | dừng sớm sau epoch 15, tốt nhất epoch 5 |
+| mAP50-95 test (2 lớp) | 0,4656 | 0,4665 |
+| AP50 val (2 lớp) | 0,9263 | 0,9570 |
+| Tham số (M) | 9,95 | 32,02 |
+| Latency b1 (ms/ảnh, T4) | 15,64 | 40,81 |
+| Train (phút) | 146,0 | ≥ 207,9 (chỉ phiên Colab cuối) |
+
+**F.3 Khoảng tin cậy 95%** (bootstrap ghép cặp 1.000 lần theo ảnh test)
+
+| So sánh | Δ trung bình cặp | Δ `no_helmet` |
+|---|---|---|
+| YOLO26s: 2 lớp − 12 lớp | −0,002 [−0,015; +0,009] | −0,011 [−0,034; +0,009] |
+| RF-DETR-S: 2 lớp − 12 lớp | −0,004 [−0,012; +0,004] | −0,006 [−0,019; +0,004] |
+| 2 lớp: RF-DETR-S − YOLO26s | **+0,013 [+0,001; +0,027]** | **+0,023 [+0,000; +0,047]** |
+| 12 lớp: RF-DETR-S − YOLO26s | **+0,014 [+0,005; +0,024]** | **+0,018 [+0,005; +0,032]** |
+
+**F.4 Kết luận**
+- **Bỏ 10 lớp thừa không làm model bắt nón tốt hơn**, đúng ở cả hai kiến trúc. Kết quả YOLO26s khớp với Hải (nhánh `haimodel`: 0,8999 → 0,9058, Δ +0,006, bộ chấm Ultralytics).
+- **Chọn 2 lớp** vì gọn và đúng nhu cầu nhà máy.
+- **RF-DETR-S hơn YOLO26s một chút ở lớp nón** (khoảng +0,013), nhưng chậm hơn khoảng 2,6–3,3 lần.
+- **Thiết bị biên:** YOLO26s 2 lớp. **Có GPU và ưu tiên bắt `no_helmet`:** RF-DETR-S.
+- **Hạn chế:** 1 seed (CI chỉ đo độ bất định của tập test); nhiều ảnh nghi thiếu nhãn nón (theo Hải: 520 / 1.795 ảnh test); chưa thử trên ảnh camera nhà máy.
+- **Không dùng số của run `smoke_*`** (AP 0,95–0,98): chỉ chạy 2 epoch trên 10% ảnh dễ để thử pipeline.
 
 ## 1. Mục tiêu (yêu cầu của thầy)
 
@@ -470,10 +530,12 @@ Fine-tune lại model theo 2 hướng rồi so sánh trong **một bảng gộp*
 | 8 | `data_audit` | Mục D | ✅ XONG 20/12 23:47 | không train (lấy nhãn về máy + gallery rà nhãn) | Colab, tài khoản 5 (lần 1 ở tài khoản 1 mất VM) |
 | 9 | `d1_yolo26s_norfs` | Mục D.1 (ablation) | ✅ XONG 21/12 02:06 | 30/30 (tốt nhất: epoch 28) | Colab, tài khoản 4 |
 | 10 | `d2_yolo26s_clspw` | Mục D.1 (ablation) | ✅ XONG 21/12 02:46 | 30/30 (tốt nhất: epoch 22), resume từ epoch 25 | Colab, tài khoản 3 → 5 |
+| 11 | `h3_yolo26s_2cls` | Mục F (2 lớp) | ✅ XONG 25/12 | 30/30 (tốt nhất: epoch 30) | Colab |
+| 12 | `h3_rfdetr-s_2cls` | Mục F (2 lớp) | ✅ XONG 25/12 23:02 | **dừng sớm** sau epoch 15 (tốt nhất: epoch 5) | Colab, tài khoản 1 → 2 |
 
 - Dừng sớm là hành vi đúng thiết kế: patience 10, tức 10 epoch liền val mAP không cải thiện thì dừng.
 - Mọi run được chấm bằng checkpoint **tốt nhất trên val**, không phải epoch cuối.
-- **Tổng thời gian đồng hồ:** 19/12 18:40 → 20/12 20:04 (khoảng 25,5 h), trong đó khoảng 15 h chờ Colab hồi quota GPU.
+- **Tổng thời gian đồng hồ (6 run chính):** 19/12 18:40 → 20/12 20:04 (khoảng 25,5 h), trong đó khoảng 15 h chờ Colab hồi quota GPU.
 
 ### 2.1 ✅ Kiểm tra trùng ảnh test ↔ train + val trên pixel (xong 20/12 23:20)
 
@@ -481,7 +543,7 @@ Fine-tune lại model theo 2 hướng rồi so sánh trong **một bảng gộp*
 
 ## 3. KẾT QUẢ CUỐI
 
-> Nguồn: `results/compare/compare.md` và `compare.json`, sinh lại bằng `python colab/compare_with_t4.py --out colab/results/compare`.
+> Nguồn: `colab/results/compare/compare.md` và `compare.json`, sinh lại bằng `python colab/compare_with_t4.py --out colab/results/compare`.
 >
 > | Điều kiện | Giá trị |
 > |---|---|
@@ -519,10 +581,10 @@ Precision, Recall, F1: IoU 0,5, ngưỡng confidence chọn theo F1 trên val. A
 
 ### 3.2b Precision / Recall / F1 / Accuracy (ở ngưỡng confidence vận hành)
 
-> Nguồn: `results/compare/pr_metrics.md` và `pr_metrics.json`.
+> Nguồn: `colab/results/compare/pr_metrics.md` và `pr_metrics.json`.
 > Lệnh: `python colab/pr_metrics.py --data <PPE_Unified v1.1> --out colab/results/compare`. Không cần GPU: dùng file
 > dự đoán đã lưu.
-> Kiểm tra trước khi tính: `pr_check.py` chấm lại cả 6 model bằng pycocotools, ra **đúng** AP50 trong `state.json`.
+> Kiểm tra trước khi tính: `colab/pr_check.py` chấm lại cả 6 model bằng pycocotools, ra **đúng** AP50 trong `state.json`.
 >
 > **Cách tính:**
 > - Một box dự đoán là **TP** khi IoU ≥ 0,5 với một box thật cùng lớp chưa được ghép.
@@ -588,7 +650,7 @@ Precision, Recall, F1: IoU 0,5, ngưỡng confidence chọn theo F1 trên val. A
 
 ### 3.4 Kế hoạch ban đầu và kết quả thực tế
 
-| Hạng mục | Kế hoạch (`EXPERIMENT_PLAN.md`) | Thực tế | Đánh giá |
+| Hạng mục | Kế hoạch (`colab/EXPERIMENT_PLAN.md`) | Thực tế | Đánh giá |
 |---|---|---|---|
 | Số run | 6 (4 freeze + 2 Transformer), seed 0 | 6/6 xong | ✅ |
 | Evaluator của bảng gộp | pycocotools cho mọi dòng | pycocotools cho mọi dòng | ✅ |
@@ -627,6 +689,7 @@ Precision, Recall, F1: IoU 0,5, ngưỡng confidence chọn theo F1 trên val. A
    - **Khoảng tin cậy bootstrap:** RF-DETR hơn YOLO26s và RT-DETR-L có ý nghĩa thống kê. f0 / f5 / f11 / RT-DETR-L so với nhau thì không phân biệt được.
    - **Xử lý mất cân bằng:** RFS và class-weighted loss không cải thiện đo được.
    - **Ensemble:** không đáng. Lỗi của các model trùng nhau, chi phí suy luận tăng gần 1,3 lần mà chỉ được +0,24 điểm.
+   - **Chỉ train 2 lớp nón (mục F):** ngang bản 12 lớp ở cả YOLO26s và RF-DETR-S. Chọn 2 lớp vì gọn.
    - **Hướng tiếp theo:** ngưỡng theo class, chuẩn hoá nhãn goggles / no_gloves, độ phân giải cao hơn hoặc chia ảnh thành ô (tiling), dữ liệu camera nhà máy.
 5. **Hạn chế:**
    - Chỉ 1 seed mỗi cấu hình. Độ bất định do tập test đã đo bằng bootstrap; độ bất định do quá trình train (seed) thì chưa đo.
@@ -640,18 +703,20 @@ Precision, Recall, F1: IoU 0,5, ngưỡng confidence chọn theo F1 trên val. A
 
 | File | Nội dung |
 |---|---|
-| `results/compare/compare.md`, `compare.json` | Bảng gộp, bảng tái lập, mọi run, AP từng lớp |
-| `results/compare/pr_metrics.md`, `pr_metrics.json` | Precision / Recall / F1 / accuracy (micro, macro, từng lớp, mức ảnh) |
-| `results/<tag>/state.json` | Toàn bộ chỉ số của run: siêu tham số, phiên bản, số ảnh, kết quả cả 2 evaluator |
-| `results/<tag>/*_best.pt`, `*_best.pth` | Trọng số tốt nhất (chọn theo val) |
-| `results/<tag>/*_test_preds.json`, `*_val_preds.json` | Dự đoán định dạng COCO, chấm lại được mà không cần GPU |
-| `results/<tag>/*_results.csv`, `*_metrics.csv` | Lịch sử từng epoch |
-| `results/leak_check/leak_summary.json`, `leak_pairs.csv`, `leak_pairs.html` | Kiểm tra trùng ảnh test ↔ train/val (mục C); script `make_leak_check_notebook.py`, `leak_check_run.sh` |
-| `results/data_audit/v1.1/` (từ `labels_v11.tar.gz`) | Nhãn, manifest, kích thước ảnh của v1.1, lấy về bằng `make_data_audit_notebook.py` |
-| `results/data_audit/label_audit.html` | Gallery rà nhãn goggles / no_goggles / gloves / no_gloves / no_boots (mục D.4) |
-| `results/data_audit/audit.json` | Đếm nhãn, class hiếm, mAP + bootstrap CI, AP theo nguồn, kích thước box (`data_audit.py`, mục D) |
-| `results/data_audit/fn_overlap.json`, `wbf_conf_types.json`, `perclass_threshold.json` | Chồng lấn FN, Ensemble WBF, ngưỡng theo class (`fn_overlap.py`, `wbf_conf_types.py`, `perclass_threshold.py`, mục E) |
-| `results/d1_yolo26s_norfs/`, `results/d2_yolo26s_clspw/` | 2 run ablation (mục D.1); notebook sinh bằng `make_colab_notebook.py --no-rfs` / `--cls-pw 0.5`, chạy bằng `fleet.sh` với `JOBS_FILE=fleet_jobs_d.txt` |
+| `colab/results/compare/compare.md`, `compare.json` | Bảng gộp, bảng tái lập, mọi run, AP từng lớp |
+| `colab/results/compare/pr_metrics.md`, `pr_metrics.json` | Precision / Recall / F1 / accuracy (micro, macro, từng lớp, mức ảnh) |
+| `colab/results/<tag>/state.json` | Toàn bộ chỉ số của run: siêu tham số, phiên bản, số ảnh, kết quả cả 2 evaluator |
+| `colab/results/<tag>/*_best.pt`, `*_best.pth` | Trọng số tốt nhất (chọn theo val) |
+| `colab/results/<tag>/*_test_preds.json`, `*_val_preds.json` | Dự đoán định dạng COCO, chấm lại được mà không cần GPU |
+| `colab/results/<tag>/*_results.csv`, `*_metrics.csv` | Lịch sử từng epoch |
+| `colab/results/leak_check/leak_summary.json`, `leak_pairs.csv`, `leak_pairs.html` | Kiểm tra trùng ảnh test ↔ train/val (mục C); script `colab/make_leak_check_notebook.py`, `colab/leak_check_run.sh` |
+| `colab/results/data_audit/v1.1/` (từ `labels_v11.tar.gz`) | Nhãn, manifest, kích thước ảnh của v1.1, lấy về bằng `colab/make_data_audit_notebook.py` |
+| `colab/results/data_audit/label_audit.html` | Gallery rà nhãn goggles / no_goggles / gloves / no_gloves / no_boots (mục D.4) |
+| `colab/results/data_audit/audit.json` | Đếm nhãn, class hiếm, mAP + bootstrap CI, AP theo nguồn, kích thước box (`colab/data_audit.py`, mục D) |
+| `colab/results/data_audit/fn_overlap.json`, `wbf_conf_types.json`, `perclass_threshold.json` | Chồng lấn FN, Ensemble WBF, ngưỡng theo class (`colab/fn_overlap.py`, `colab/wbf_conf_types.py`, `colab/perclass_threshold.py`, mục E) |
+| `colab/results/d1_yolo26s_norfs/`, `colab/results/d2_yolo26s_clspw/` | 2 run ablation (mục D.1); notebook sinh bằng `colab/make_colab_notebook.py --no-rfs` / `--cls-pw 0.5`, chạy bằng `colab/fleet.sh` với `JOBS_FILE=fleet_jobs_d.txt` |
+| `colab/results/h3_yolo26s_2cls/`, `colab/results/h3_rfdetr-s_2cls/` | 2 run hướng 2 lớp (mục F) |
+| `colab/results/compare/helmet_2cls_ci.json` | Khoảng tin cậy lớp nón (`colab/helmet_2cls_ci.py`, mục F.3) |
 
 ## 4. Nhật ký
 
@@ -680,13 +745,17 @@ Precision, Recall, F1: IoU 0,5, ngưỡng confidence chọn theo F1 trên val. A
 
 | 20/12 17:00 | **Bỏ hẳn Kaggle** theo yêu cầu, chỉ chạy tiếp trên Colab. Thử GPU ngay trên cả 5 tài khoản (09:53–09:59 UTC): đều **chưa có GPU**. Scheduler tự thử lại mỗi giờ (lần sau ~10:54 UTC) và tự resume từ checkpoint khi có GPU |
 
-| 20/12 ~18:00–20:04 | ✅ **Colab cấp GPU lại**, scheduler tự resume cả 3 run và chạy xong: f11 (epoch 28→30), RT-DETR-L (epoch 23→24, **early stop**, patience 10, val mAP50 tốt nhất 0.656 ở epoch 14), RF-DETR-S (epoch 17, **early stop**: val mAP50-95 tốt nhất 0.443 ở epoch 7, cộng 10 epoch patience). Supervisor `FINALIZED` lúc 20:04 và đã tự sinh `results/compare/` |
-| 20/12 20:40 | Sửa `compare_with_t4.py`: cột Train (min) trước đây chỉ tính **phiên Colab cuối**. Giờ cộng các đoạn của cột `time` trong results.csv (f11: 13.4 → 124.9 phút, RT-DETR-L: 35.4 → 394.8 phút). RF-DETR không ghi thời gian theo epoch nên giữ ≥42.8* (cận dưới) |
+| 20/12 ~18:00–20:04 | ✅ **Colab cấp GPU lại**, scheduler tự resume cả 3 run và chạy xong: f11 (epoch 28→30), RT-DETR-L (epoch 23→24, **early stop**, patience 10, val mAP50 tốt nhất 0.656 ở epoch 14), RF-DETR-S (epoch 17, **early stop**: val mAP50-95 tốt nhất 0.443 ở epoch 7, cộng 10 epoch patience). Supervisor `FINALIZED` lúc 20:04 và đã tự sinh `colab/results/compare/` |
+| 20/12 20:40 | Sửa `colab/compare_with_t4.py`: cột Train (min) trước đây chỉ tính **phiên Colab cuối**. Giờ cộng các đoạn của cột `time` trong results.csv (f11: 13.4 → 124.9 phút, RT-DETR-L: 35.4 → 394.8 phút). RF-DETR không ghi thời gian theo epoch nên giữ ≥42.8* (cận dưới) |
 | 20/12 ~22:00 | Kiểm tra rò rỉ test ↔ train mức metadata: **0 trùng**. Kiểm tra trên pixel chạy trên Colab lúc 23:20: **v1.1 có 0 ảnh trùng y hệt, 1 cặp gần như trùng ảnh**; v1 đối chứng có 233 ảnh. Xem mục 2.1 |
-| 20/12 23:36 | Khởi chạy 2 run ablation bằng `fleet.sh` (tài khoản 2–5). Bỏ run copy-paste vì Ultralytics chỉ copy-paste khi nhãn có segment |
+| 20/12 23:36 | Khởi chạy 2 run ablation bằng `colab/fleet.sh` (tài khoản 2–5). Bỏ run copy-paste vì Ultralytics chỉ copy-paste khi nhãn có segment |
 | 20/12 23:47 | ✅ Job `data_audit` lấy nhãn v1.1 về máy. Lần 1 trên tài khoản 1 (CPU) bị mất VM sau 5 phút; chạy lại trên tài khoản 5. Phân tích việc 3–9 → mục D |
 | 21/12 02:46 | ✅ Xong 2 run ablation d1 (không RFS) và d2 (RFS + cls_pw 0,5) trên Colab; kết quả ở mục D.1 |
 | 21/12 ~03:30 | ✅ Phân tích False Negative / Ensemble (mục E): Jaccard FN 0,74, WBF tốt nhất +0,24 điểm → không làm Ensemble |
+| 24/12 23:28 | Thêm tuỳ chọn `--classes`, kế hoạch và smoke test cho hướng 2 lớp (đề xuất của Hải và anh Đạt) |
+| 25/12 ~02:00 | ✅ Xong `h3_yolo26s_2cls`: ngang bản 12 lớp (Δ −0,0024) |
+| 25/12 04:07 | ⚠️ `h3_rfdetr-s_2cls` mất VM sau epoch 5, tài khoản 1 hết GPU (HTTP 503) |
+| 25/12 23:02 | ✅ Xong `h3_rfdetr-s_2cls`: resume từ epoch 5 trên tài khoản 2, dừng sớm; ngang bản 12 lớp (Δ −0,0036) |
 
 ## 5. Phương án Kaggle (ĐÃ BỎ, giữ để tham khảo)
 
@@ -697,7 +766,7 @@ Những thứ còn lại trên Kaggle (không dùng nữa):
 - dataset `trungdngl/aap-colab-resume` (checkpoint);
 - dataset `trungdngl/aap-offline-wheels` (92 wheel cho Python 3.13);
 - 3 kernel `trungdngl/aap-resume-*`;
-- trong repo: `make_kaggle_resume.py`, `kaggle_*.sh`, `make_wheels.sh`, `wheels_selftest.sh`.
+- trong repo: `colab/make_kaggle_resume.py`, `kaggle_*.sh`, `colab/make_wheels.sh`, `colab/wheels_selftest.sh`.
 
 ## 6. Lệnh
 
@@ -707,6 +776,6 @@ docker exec aap-colab bash fleet_status.sh                     # trạng thái j
 ```
 
 Để chạy thêm seed:
-1. Sinh notebook với `--seeds 1 2` (xem `README.md`).
-2. Thêm tag vào `fleet_jobs.txt`.
+1. Sinh notebook với `--seeds 1 2` (xem `colab/README.md`).
+2. Thêm tag vào `colab/fleet_jobs.txt`.
 3. Bật scheduler: `docker exec -d aap-colab bash fleet_supervisor.sh`.
