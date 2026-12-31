@@ -1,0 +1,45 @@
+{
+ "data": {
+  "dataset/SHA256SUMS.csv": "77fbe19a00670c2dc84251b748f15121c854f3bc264eaa3e7de6eaa2d3c55bd0",
+  "dataset/manifest.csv": "762243d4d32173f606437bfd4c90cbd9c14f08c88faf96fd15783c6f44b314b8",
+  "full12/test": {
+   "n": 1795,
+   "sha256": "437641c42a373d9d5b26eeaa34baee66efb453dc7a9dc0b491d6f2d76466f425"
+  },
+  "full12/train": {
+   "n": 12566,
+   "sha256": "c61e80f8d081d2db059f1b4e792dee2749be39b88029a64f27c18a5df12524f9"
+  },
+  "full12/val": {
+   "n": 3590,
+   "sha256": "a00c589885a85fd6e040be43e0da675cd82686e93897be72f9ad2c7024f94f14"
+  }
+ },
+ "env": {
+  "env": {
+   "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+   "PYTHONHASHSEED": null,
+   "cuda": "13.0",
+   "cudnn": 92700,
+   "gpu": "Tesla T4",
+   "numpy": "2.1.3",
+   "python": "3.13.16",
+   "torch": "2.11.0+cu130",
+   "ultralytics": "8.4.249",
+   "workers": 4
+  }
+ },
+ "seeds": {
+  "SEEDS": {
+   "data": 0,
+   "fold": 0,
+   "hpo": 0,
+   "train": [
+    0
+   ]
+  }
+ },
+ "weights": {
+  "yolo26l.pt": "9fe3c544f2b19bebad7ea41e76d7ad3d88b7c2f10d11d24430c5311f6b32db26"
+ }
+}

@@ -1,0 +1,153 @@
+[{"stream_name":"stderr","time":7.686468421,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.686503073,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.703498009,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.703531062,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.703535107,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.703538199,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.330691912,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.33072552,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.330732415,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.3307398,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.601876688,"data":"B_ | runs done: (none yet)\n"}
+,{"stream_name":"stdout","time":23.174139082,"data":"v1.1: /kaggle/input/ppe-unified-v1fix-v11/v1.1 | ['helmet', 'no_helmet', 'vest', 'no_vest', 'gloves', 'no_gloves', 'goggles', 'no_goggles', 'boots', 'no_boots', 'mask', 'no_mask']\n"}
+,{"stream_name":"stdout","time":33.305371841,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":33.305398753,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":33.664589011,"data":"\u001b[0mNote: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stdout","time":58.647877393,"data":"Tesla T4 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":1413.132546665,"data":"dataset /tmp/exp_data/low_2000: train 2000, val 1000, test 1795 (+0 RFS)\n"}
+,{"stream_name":"stdout","time":1413.132583134,"data":"[2026-12-21 13:47:44] [INFO] rf-detr - Downloading pretrained weights for /root/.cache/roboflow/models/rf-detr-small.pth\n"}
+,{"stream_name":"stdout","time":1418.251302624,"data":"[2026-12-21 13:47:49] [INFO] rf-detr - MD5 validation successful for /root/.cache/roboflow/models/rf-detr-small.pth\n"}
+,{"stream_name":"stdout","time":1419.826384023,"data":"[2026-12-21 13:47:51] [INFO] rf-detr - File /root/.cache/roboflow/models/rf-detr-small.pth already exists with correct MD5 hash.\n"}
+,{"stream_name":"stdout","time":1422.845935705,"data":"[2026-12-21 13:47:54] [INFO] rf-detr - File /root/.cache/roboflow/models/rf-detr-small.pth already exists with correct MD5 hash.\n"}
+,{"stream_name":"stderr","time":1424.398076453,"data":"[2026-12-21 13:47:56] [WARNING] rf-detr - Checkpoint has 90 classes but model is configured for 2. The detection head will be re-initialized to 2 classes.\n"}
+,{"stream_name":"stderr","time":1424.398111001,"data":"\n"}
+,{"stream_name":"stderr","time":1424.398116379,"data":"[2026-12-21 13:47:56] [WARNING] rf-detr - Checkpoint has 90 classes but model is configured for 2. The detection head will be re-initialized to 2 classes.\n"}
+,{"stream_name":"stderr","time":1424.466363183,"data":"Using 16bit Automatic Mixed Precision (AMP)\n"}
+,{"stream_name":"stderr","time":1424.466389792,"data":"\n"}
+,{"stream_name":"stderr","time":1424.466394832,"data":"Using 16bit Automatic Mixed Precision (AMP)\n"}
+,{"stream_name":"stderr","time":1424.529834138,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stderr","time":1424.529864461,"data":"\n"}
+,{"stream_name":"stderr","time":1424.52986889,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stderr","time":1424.53084201,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":1424.530861187,"data":"\n"}
+,{"stream_name":"stderr","time":1424.53086534,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":1424.531717328,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":1424.531733069,"data":"\n"}
+,{"stream_name":"stderr","time":1424.531737881,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stdout","time":1424.746634266,"data":"[2026-12-21 13:47:56] [INFO] rf-detr - Using multi-scale training with square resize and scales: [800]\n"}
+,{"stream_name":"stdout","time":1424.749896502,"data":"[2026-12-21 13:47:56] [INFO] rf-detr - Built 1 Albumentations transforms from config\n"}
+,{"stream_name":"stdout","time":1424.751252608,"data":"[2026-12-21 13:47:56] [INFO] rf-detr - Built 1 Albumentations transforms from config\n"}
+,{"stream_name":"stderr","time":1424.944208778,"data":"/usr/local/lib/python3.13/dist-packages/lightning_fabric/loggers/csv_logs.py:268: Experiment logs directory /kaggle/working/runs/B_2000_rfdetr-s_f0/ exists and is not empty. Previous log files in this directory will be deleted when the new ones are saved!\n"}
+,{"stream_name":"stderr","time":1424.944240283,"data":"\n"}
+,{"stream_name":"stderr","time":1424.94424532,"data":"/usr/local/lib/python3.13/dist-packages/lightning_fabric/loggers/csv_logs.py:268: Experiment logs directory /kaggle/working/runs/B_2000_rfdetr-s_f0/ exists and is not empty. Previous log files in this directory will be deleted when the new ones are saved!\n"}
+,{"stream_name":"stdout","time":1425.305249494,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":1425.305278422,"data":"index created!\n"}
+,{"stream_name":"stdout","time":1425.305283518,"data":"[2026-12-21 13:47:56] [INFO] rf-detr - Using multi-scale training with square resize and scales: [800]\n"}
+,{"stream_name":"stdout","time":1426.078018943,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":1426.078047624,"data":"index created!\n"}
+,{"stream_name":"stderr","time":1426.139256836,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /kaggle/working/runs/B_2000_rfdetr-s_f0 exists and is not empty.\n"}
+,{"stream_name":"stderr","time":1426.139284892,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stderr","time":1426.139296112,"data":"\n"}
+,{"stream_name":"stderr","time":1426.139299074,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /kaggle/working/runs/B_2000_rfdetr-s_f0 exists and is not empty.\n"}
+,{"stream_name":"stderr","time":1426.139312132,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stderr","time":1426.230740308,"data":"Loading `train_dataloader` to estimate number of stepping batches.\n"}
+,{"stream_name":"stderr","time":1426.230773399,"data":"\n"}
+,{"stream_name":"stderr","time":1426.230778414,"data":"Loading `train_dataloader` to estimate number of stepping batches.\n"}
+,{"stream_name":"stderr","time":1426.314813773,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":1426.314843816,"data":"\n"}
+,{"stream_name":"stderr","time":1426.314849002,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":1426.626749092,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/model_summary/model_summary.py:242: Precision 16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.\n"}
+,{"stream_name":"stderr","time":1426.626791512,"data":"\n"}
+,{"stream_name":"stderr","time":1426.626797468,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/model_summary/model_summary.py:242: Precision 16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.\n"}
+,{"stream_name":"stderr","time":1426.635582187,"data":"Seed set to 0\n"}
+,{"stream_name":"stderr","time":1426.635608221,"data":"\n"}
+,{"stream_name":"stderr","time":1426.635612795,"data":"Seed set to 0\n"}
+,{"stream_name":"stderr","time":1435.346582038,"data":"/usr/local/lib/python3.13/dist-packages/rfdetr/models/_assignment.py:76: RuntimeWarning: Triton linear-assignment support is unavailable for this CUDA input; using SciPy on CPU.\n"}
+,{"stream_name":"stderr","time":1435.346621546,"data":"  assignment = torch_linear_assignment.batch_linear_assignment(stacked)\n"}
+,{"stream_name":"stderr","time":1435.346625089,"data":"\n"}
+,{"stream_name":"stderr","time":1435.346627646,"data":"/usr/local/lib/python3.13/dist-packages/rfdetr/models/_assignment.py:76: RuntimeWarning: Triton linear-assignment support is unavailable for this CUDA input; using SciPy on CPU.\n"}
+,{"stream_name":"stderr","time":1435.346643333,"data":"  assignment = torch_linear_assignment.batch_linear_assignment(stacked)\n"}
+,{"stream_name":"stderr","time":1436.738251509,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/core/module.py:1333: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":1436.7382931,"data":"\n"}
+,{"stream_name":"stderr","time":1436.738298553,"data":"/usr/local/lib/python3.13/dist-packages/pytorch_lightning/core/module.py:1333: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":1573.319432543,"data":"[2026-12-21 13:50:24] [INFO] rf-detr - Skipping validation-loss computation: compute_val_loss='auto' found no scheduler or callback monitoring 'val/loss', so no 'val/loss' metric is logged this run. Set compute_val_loss=True to log it every validation epoch (for example to read the curve from metrics.csv, TensorBoard, or Weights \u0026 Biases).\n"}
+,{"stream_name":"stderr","time":1590.778603187,"data":"Metric __rfdetr_effective_map__ improved. New best score: 0.586\n"}
+,{"stream_name":"stderr","time":1590.77863342,"data":"\n"}
+,{"stream_name":"stderr","time":1590.778638825,"data":"Metric __rfdetr_effective_map__ improved. New best score: 0.586\n"}
+,{"stream_name":"stdout","time":1590.950303783,"data":"[2026-12-21 13:50:42] [INFO] rf-detr - Best EMA metric improved to 0.5863 (epoch 0)\n"}
+,{"stream_name":"stderr","time":1754.237458024,"data":"Metric __rfdetr_effective_map__ improved by 0.031 \u003e= min_delta = 0.001. New best score: 0.618\n"}
+,{"stream_name":"stderr","time":1754.237495092,"data":"\n"}
+,{"stream_name":"stderr","time":1754.237500725,"data":"Metric __rfdetr_effective_map__ improved by 0.031 \u003e= min_delta = 0.001. New best score: 0.618\n"}
+,{"stream_name":"stdout","time":1754.440937779,"data":"[2026-12-21 13:53:26] [INFO] rf-detr - Best EMA metric improved to 0.6178 (epoch 1)\n"}
+,{"stream_name":"stderr","time":1914.948055633,"data":"Metric __rfdetr_effective_map__ improved by 0.004 \u003e= min_delta = 0.001. New best score: 0.622\n"}
+,{"stream_name":"stderr","time":1914.948091618,"data":"\n"}
+,{"stream_name":"stderr","time":1914.948096662,"data":"Metric __rfdetr_effective_map__ improved by 0.004 \u003e= min_delta = 0.001. New best score: 0.622\n"}
+,{"stream_name":"stdout","time":1915.154032593,"data":"[2026-12-21 13:56:06] [INFO] rf-detr - Best EMA metric improved to 0.6220 (epoch 2)\n"}
+,{"stream_name":"stderr","time":2077.901808744,"data":"Metric __rfdetr_effective_map__ improved by 0.008 \u003e= min_delta = 0.001. New best score: 0.630\n"}
+,{"stream_name":"stderr","time":2077.901858677,"data":"\n"}
+,{"stream_name":"stderr","time":2077.901865701,"data":"Metric __rfdetr_effective_map__ improved by 0.008 \u003e= min_delta = 0.001. New best score: 0.630\n"}
+,{"stream_name":"stdout","time":2078.104268237,"data":"[2026-12-21 13:58:49] [INFO] rf-detr - Best EMA metric improved to 0.6302 (epoch 3)\n"}
+,{"stream_name":"stderr","time":2238.308627986,"data":"Metric __rfdetr_effective_map__ improved by 0.002 \u003e= min_delta = 0.001. New best score: 0.632\n"}
+,{"stream_name":"stderr","time":2238.308671341,"data":"\n"}
+,{"stream_name":"stderr","time":2238.308677356,"data":"Metric __rfdetr_effective_map__ improved by 0.002 \u003e= min_delta = 0.001. New best score: 0.632\n"}
+,{"stream_name":"stdout","time":2238.512740824,"data":"[2026-12-21 14:01:30] [INFO] rf-detr - Best EMA metric improved to 0.6324 (epoch 4)\n"}
+,{"stream_name":"stderr","time":2402.838187714,"data":"Metric __rfdetr_effective_map__ improved by 0.003 \u003e= min_delta = 0.001. New best score: 0.635\n"}
+,{"stream_name":"stderr","time":2402.838226221,"data":"\n"}
+,{"stream_name":"stderr","time":2402.838233316,"data":"Metric __rfdetr_effective_map__ improved by 0.003 \u003e= min_delta = 0.001. New best score: 0.635\n"}
+,{"stream_name":"stdout","time":2403.040952415,"data":"[2026-12-21 14:04:14] [INFO] rf-detr - Best EMA metric improved to 0.6349 (epoch 5)\n"}
+,{"stream_name":"stderr","time":2902.123209898,"data":"Metric __rfdetr_effective_map__ improved by 0.001 \u003e= min_delta = 0.001. New best score: 0.636\n"}
+,{"stream_name":"stderr","time":2902.123250376,"data":"\n"}
+,{"stream_name":"stderr","time":2902.123257321,"data":"Metric __rfdetr_effective_map__ improved by 0.001 \u003e= min_delta = 0.001. New best score: 0.636\n"}
+,{"stream_name":"stdout","time":2902.321288622,"data":"[2026-12-21 14:12:33] [INFO] rf-detr - Best EMA metric improved to 0.6362 (epoch 8)\n"}
+,{"stream_name":"stderr","time":3237.432260665,"data":"Metric __rfdetr_effective_map__ improved by 0.003 \u003e= min_delta = 0.001. New best score: 0.639\n"}
+,{"stream_name":"stderr","time":3237.432300704,"data":"\n"}
+,{"stream_name":"stderr","time":3237.432305249,"data":"Metric __rfdetr_effective_map__ improved by 0.003 \u003e= min_delta = 0.001. New best score: 0.639\n"}
+,{"stream_name":"stdout","time":3237.639527671,"data":"[2026-12-21 14:18:09] [INFO] rf-detr - Best EMA metric improved to 0.6388 (epoch 10)\n"}
+,{"stream_name":"stdout","time":3397.062125358,"data":"[2026-12-21 14:20:48] [INFO] rf-detr - Best EMA metric improved to 0.6396 (epoch 11)\n"}
+,{"stream_name":"stderr","time":4866.669690232,"data":"Monitored metric __rfdetr_effective_map__ did not improve in the last 10 records. Best score: 0.639. Signaling Trainer to stop.\n"}
+,{"stream_name":"stderr","time":4866.669740686,"data":"\n"}
+,{"stream_name":"stderr","time":4866.669746935,"data":"Monitored metric __rfdetr_effective_map__ did not improve in the last 10 records. Best score: 0.639. Signaling Trainer to stop.\n"}
+,{"stream_name":"stdout","time":4869.446666105,"data":"[2026-12-21 14:45:21] [INFO] rf-detr - Best total checkpoint saved from EMA (regular=0.0000, ema=0.6396)\n"}
+,{"stream_name":"stdout","time":4869.826826357,"data":"[2026-12-21 14:45:21] [INFO] rf-detr - Loaded best weights from /kaggle/working/runs/B_2000_rfdetr-s_f0/checkpoint_best_total.pth into the model.\n"}
+,{"stream_name":"stdout","time":4870.843756304,"data":"class_names của model: ['helmet', 'no_helmet']\n"}
+,{"stream_name":"stderr","time":4870.940679032,"data":"[2026-12-21 14:45:22] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. Create predictor = native_model.inference(...) and use predictor.predict(...). For a checkpoint, first load native_model = RFDETR.from_checkpoint(...).\n"}
+,{"stream_name":"stderr","time":4870.940707618,"data":"\n"}
+,{"stream_name":"stderr","time":4870.940718518,"data":"[2026-12-21 14:45:22] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. Create predictor = native_model.inference(...) and use predictor.predict(...). For a checkpoint, first load native_model = RFDETR.from_checkpoint(...).\n"}
+,{"stream_name":"stdout","time":4964.707013857,"data":"box bị bỏ vì class_id ngoài danh sách: {'n': 18288, 'max_id': 2}\n"}
+,{"stream_name":"stderr","time":4973.11713928,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4973.117980971,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4973.117997705,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":4973.11800303,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4973.118006344,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":4973.118009431,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":4973.118012305,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4973.118015169,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":4973.11801823,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":4973.118035822,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":4973.11803835,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":4973.118040753,"data":"Exception encountered at \"In [4]\":\n"}
+,{"stream_name":"stderr","time":4973.118043197,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":4973.118045614,"data":"AttributeError                            Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":4973.118047965,"data":"/tmp/ipykernel_23/2540922271.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":4973.118050432,"data":"     42     params = round(sum(p.numel() for p in m.model.model.parameters()) / 1e6, 2)\n"}
+,{"stream_name":"stderr","time":4973.118052875,"data":"     43     summarize_row(key, res, {\"n_train\": n, \"classes\": 2, \"model\": \"rfdetr-s\", \"freeze\": 0, \"params_M\": params,\n"}
+,{"stream_name":"stderr","time":4973.118055803,"data":"---\u003e 44                              \"latency_ms\": lat, \"train_min\": train_min, \"checkpoint\": best, \"dropped_dets\": DROPPED[\"n\"], \"max_class_id\": DROPPED[\"max_id\"], \"rfdetr\": rfdetr.__version__,\n"}
+,{"stream_name":"stderr","time":4973.118058889,"data":"     45                              \"torch\": torch.__version__, \"gpu\": torch.cuda.get_device_name(0)})\n"}
+,{"stream_name":"stderr","time":4973.118061496,"data":"     46     for p in glob.glob(f\"{out}/*.pth\"):           # chỉ giữ checkpoint tốt nhất cho gọn output\n"}
+,{"stream_name":"stderr","time":4973.118064859,"data":"\n"}
+,{"stream_name":"stderr","time":4973.118067065,"data":"/usr/local/lib/python3.13/dist-packages/rfdetr/__init__.py in __getattr__(name)\n"}
+,{"stream_name":"stderr","time":4973.118069449,"data":"    174         raise ImportError(_INSTALL_MSG.format(name=\"platform model downloads\"))\n"}
+,{"stream_name":"stderr","time":4973.118071987,"data":"    175 \n"}
+,{"stream_name":"stderr","time":4973.118074321,"data":"--\u003e 176     raise AttributeError(f\"module {__name__!r} has no attribute {name!r}\")\n"}
+,{"stream_name":"stderr","time":4973.118076832,"data":"\n"}
+,{"stream_name":"stderr","time":4973.118079685,"data":"AttributeError: module 'rfdetr' has no attribute '__version__'\n"}
+,{"stream_name":"stderr","time":4973.118082128,"data":"\n"}
+,{"stream_name":"stderr","time":4976.241267277,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4976.241298145,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4976.403402438,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4976.403427915,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4977.267187771,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4977.354254194,"data":"[NbConvertApp] Writing 60912 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4979.900947702,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4980.517258253,"data":"[NbConvertApp] Writing 424209 bytes to __results__.html\n"}
+]

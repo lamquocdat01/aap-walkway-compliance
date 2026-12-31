@@ -1,0 +1,3 @@
+arm,seed,quick_test,n_classes,helmet_ap50,no_helmet_ap50,pair_ap50,pair_ap50_95,mAP50_test_all,mAP50_95_test_all,infer_ms,train_min,ultralytics,torch,gpu
+12cls,0,False,12,0.8957,0.9041,0.8999,0.4462,0.5885,0.3411,11.95,122.2,8.4.249,2.11.0+cu130,Tesla T4
+2cls,0,False,2,0.9011,0.9104,0.9058,0.4624,0.9058,0.4624,11.92,119.0,8.4.249,2.11.0+cu130,Tesla T4

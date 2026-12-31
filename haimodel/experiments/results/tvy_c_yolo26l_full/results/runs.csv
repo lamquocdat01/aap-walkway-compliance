@@ -1,0 +1,2 @@
+key,n_train,classes,batch,model,freeze,params_M,latency_ms,train_min,epochs_run,ultralytics,torch,gpu,mAP50,mAP50_95,helmet_ap50,no_helmet_ap50,helmet_ap50_95,no_helmet_ap50_95,quick_test
+C_full_yolo26l_f0_12cls,12566,12,16,yolo26l,0,26.19,50.19,337.8,30,8.4.249,2.11.0+cu130,Tesla T4,0.5764,0.3376,0.9021,0.9025,0.4088,0.491,False

@@ -1,0 +1,17 @@
+{
+ "id": "haihoang1999/tvy-a-ultra-lowdata-quick",
+ "title": "tvy-a-ultra-lowdata-quick",
+ "code_file": "tvy-a-ultra-lowdata-quick.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "quocdatlam/ppe-unified-v1fix-v11"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "haihoang1999/helmet-2cls-vs-12cls"
+ ]
+}
