@@ -1,0 +1,8 @@
+smoke_all_rtdetr-l_ap50_per_class.csv
+smoke_all_rtdetr-l_runs.csv
+smoke_all_rtdetr-l_summary.csv
+smoke_all_rtdetr-l_v1.1_s0_best.pt
+smoke_all_rtdetr-l_v1.1_s0_results.csv
+smoke_all_rtdetr-l_v1.1_s0_test_preds.json
+smoke_all_rtdetr-l_v1.1_s0_val_preds.json
+state.json

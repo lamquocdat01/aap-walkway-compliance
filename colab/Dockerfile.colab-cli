@@ -1,0 +1,11 @@
+# Google Colab CLI (Linux/macOS only) in a container, so it runs on Windows through Docker Desktop.
+# No credentials are baked in: each container mounts its own colab-cli-config*/ folder (see README).
+FROM python:3.12-slim
+
+# 0.8.1 (2026-12-05): idle --timeout for exec, upload/download, KernelClient compatibility fix (0.7.0),
+# so the jupyter_kernel_client==0.15.0 pin needed with 0.6.0 is no longer required.
+ARG COLAB_CLI_VERSION=0.8.1
+RUN pip install --no-cache-dir "google-colab-cli==${COLAB_CLI_VERSION}"
+
+WORKDIR /workspace
+CMD ["tail", "-f", "/dev/null"]

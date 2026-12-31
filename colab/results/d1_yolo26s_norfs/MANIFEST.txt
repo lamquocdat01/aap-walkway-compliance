@@ -1,0 +1,7 @@
+d1_yolo26s_norfs_ap50_per_class.csv
+d1_yolo26s_norfs_runs.csv
+d1_yolo26s_norfs_summary.csv
+d1_yolo26s_norfs_v1.1_s0_results.csv
+d1_yolo26s_norfs_v1.1_s0_test_preds.json
+d1_yolo26s_norfs_v1.1_s0_val_preds.json
+state.json

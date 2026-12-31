@@ -1,0 +1,55 @@
+{
+ "smoke_2cls_rfdetr-s_v1.1_s0": {
+  "model": "rfdetr-s",
+  "family": "rfdetr",
+  "variant": "v1.1",
+  "seed": 0,
+  "epochs_cfg": 30,
+  "quick_test": true,
+  "freeze": 0,
+  "gpu": "Tesla T4",
+  "platform": "colab",
+  "ultralytics": "8.4.249",
+  "torch": "2.14.1+cu130",
+  "hp": {
+   "weights": "RFDETRSmall",
+   "epochs": 30,
+   "imgsz": 640,
+   "batch": 8,
+   "grad_accum": 2,
+   "optimizer": "AdamW",
+   "lr0": 0.0001,
+   "patience": 10,
+   "classes": [
+    "helmet",
+    "no_helmet"
+   ]
+  },
+  "data_counts": {
+   "train": [
+    12566,
+    35735
+   ],
+   "val": [
+    3590,
+    10226
+   ],
+   "test": [
+    1795,
+    5216
+   ]
+  },
+  "train_min": 4.8,
+  "rfdetr": "1.13.2",
+  "coco_AP50_val": 0.9739,
+  "coco_AP50_95_val": 0.6411,
+  "coco_AP50_test": 0.9831,
+  "coco_AP50_95_test": 0.6626,
+  "coco_ap50_test_per_class": {
+   "helmet": 0.9862,
+   "no_helmet": 0.98
+  },
+  "latency_ms_b1": 46.77,
+  "params_M": 32.02
+ }
+}

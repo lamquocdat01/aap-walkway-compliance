@@ -24,6 +24,9 @@ Earlier tags of this repository keep the code and results of earlier manuscript 
 - `paper/latex_source/` — LaTeX source of the manuscript (`main.tex`; `main_anon.tex` builds the
   anonymised version) with `generated/` tables/figures and `numbers.tex`.
 - `results/t4/` — v1-fix vs v1.1 retraining (YOLO26s seeds 0-1, RT-DETR-L seed 0), per-run state and logs.
+- T5 (in progress) — RF-DETR under the T4 protocol: `kaggle/make_t5_rfdetr_notebooks.py` (one notebook per variant,
+  same data preparation as T4), `scripts/yolo2coco.py` (COCO ground truth) and `scripts/rfdetr_vs_yolo_eval.py`
+  (one evaluator, pycocotools, for RF-DETR and YOLO26s; paired cluster bootstrap over `group_v11`).
 - `kaggle/` — generators of the Kaggle notebooks for the retraining runs (v1-fix vs v1.1, source B arms).
 - `SHA256SUMS` — hashes of the files listed in it, at this tag.
 

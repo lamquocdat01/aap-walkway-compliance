@@ -1,0 +1,3 @@
+# data-audit runs (20/12): RFS ablation and class-weighted loss
+d1_yolo26s_norfs
+d2_yolo26s_clspw
